@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets the Credit? How AI Chatbots Use USA TODAY Journalism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-title="Title" data-notes="Speaker: Jun. Open with a question, not the project name. 'When a reader asks an AI chatbot about the news, who gets credit for the journalism behind the answer?' Pause, then: 'We spent a semester finding out.'">
+  <div class="title-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="grid-lines"></div></div>
+  <div class="title-inner">
+    <div class="kicker">Capstone final presentation · Carnegie Mellon University, Heinz College</div>
+    <h1 class="display">Who gets the credit?</h1>
+    <p class="subtitle">How AI chatbots use USA TODAY journalism, and what to do about it</p>
+    <div class="names">Jun Wang · Michael (Yichen) Ji · Charlie Sun · Edison (Disheng) Lu · Yuxian Bie · Sandy Yang</div>
+    <div class="meta">Prepared for USA TODAY · December 7, 2026</div>
+    <div class="hint">Press <kbd>→</kbd> or click to begin · <kbd>N</kbd> notes · <kbd>O</kbd> overview · <kbd>F</kbd> full screen</div>
+  </div>
+</section>
+
+<!-- 2 PERSONA -->
+<section class="slide" data-title="Meet Linda" data-notes="Speaker: Jun. Linda is a composite persona, not a real person. She matches the reader our question generator was told to imitate: a middle-aged or older adult who follows the news every day. Let the chat animation play. The example is illustrative: it shows the pattern we measured, not one specific logged answer.">
+  <div class="act">Act 1 · The reader</div>
+  <div class="two-col persona">
+    <div class="persona-card reveal">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1C2A4A"/><circle cx="60" cy="48" r="22" fill="#F2C9A0"/><path d="M38 44c0-16 10-26 22-26s22 10 22 26c-6-8-14-12-22-12s-16 4-22 12z" fill="#8C8C9A"/><path d="M22 106c6-22 22-32 38-32s32 10 38 32" fill="#2F7BFF"/></svg></div>
+      <h2>Imagine you are Linda.</h2>
+      <ul class="facts">
+        <li><span>61</span> years old, retired teacher</li>
+        <li><span>Daily</span> news reader for 40 years</li>
+        <li><span>Trusts</span> USA TODAY by name</li>
+        <li><span>New habit:</span> asks ChatGPT instead of searching</li>
+      </ul>
+      <div class="persona-quote">“I just want the answer. I don't have time to click around.”</div>
+      <div class="fine">Composite persona, based on the reader profile our pipeline imitates.</div>
+    </div>
+    <div class="phone reveal d2">
+      <div class="phone-top"><span class="dot"></span> ChatGPT</div>
+      <div class="chat" id="chat">
+        <div class="bubble user" data-type="How much is Social Security going up next year, and when does it start?"></div>
+        <div class="bubble bot hidden" id="botAnswer">
+          <p>Social Security benefits will rise <b>2.8%</b> for 2026. The increase shows up in payments starting in January, and Medicare Part B premiums are also going up, so some of the raise is offset<span class="chip">Yahoo News +2</span></p>
+        </div>
+        <div class="reveal-q hidden" id="chatReveal">
+          <div class="arrow">↑</div>
+          <div>The reporting came from <b>USA TODAY</b>.<br>Linda sees <b>Yahoo</b>. She never knows.</div>
+        </div>
+      </div>
+      <div class="fine center">Illustrative example of the pattern we measured</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 NOT JUST LINDA -->
+<section class="slide" data-title="It's not just Linda" data-notes="Speaker: Jun. Make the scale point quickly. Sources: TechCrunch Feb 27 2026 (900M weekly users); Reuters Institute Digital News Report 2026 (10% weekly use of chatbots for news, up from 7%); Pew Research Center July 22 2025 (clicks drop from 15% to 8% when an AI summary appears; 1% click a link inside the summary). The point: the answer itself is becoming the product, so the name on the answer matters.">
+  <div class="act">Act 1 · The reader</div>
+  <h2 class="headline">Millions of readers now get the answer <em>without</em> visiting the publisher.</h2>
+  <div class="stats3">
+    <div class="stat reveal"><div class="num" data-count="900" data-suffix="M">0</div><div class="lbl">people use ChatGPT every week</div><div class="src">TechCrunch, Feb 2026</div></div>
+    <div class="stat reveal d1"><div class="num" data-count="10" data-suffix="%">0</div><div class="lbl">of people use AI chatbots for news weekly, up from 7% a year earlier</div><div class="src">Reuters Institute Digital News Report 2026</div></div>
+    <div class="stat reveal d2"><div class="num"><span data-count="15">0</span>% → <span data-count="8" class="warn">0</span>%</div><div class="lbl">Google users who click a link, without vs with an AI summary. Only 1% click a link inside the summary.</div><div class="src">Pew Research Center, Jul 2025</div></div>
+  </div>
+  <div class="callout reveal d3">When the answer replaces the click, <b>the name on the answer is the brand relationship.</b></div>
+</section>
+
+<!-- 4 THE QUESTION -->
+<section class="slide center-slide" data-title="Our question" data-notes="Speaker: Jun. State the one question that the whole project answers. USA TODAY blocks AI crawlers, so the expectation might be that ChatGPT cannot use the reporting. We tested whether that is true.">
+  <div class="act">Act 2 · The problem</div>
+  <div class="big-q reveal">When ChatGPT answers using our journalism,<br><span class="hl">who gets the credit?</span></div>
+  <div class="lock-row reveal d2">
+    <div class="lock-item"><div class="ico">🔒</div><div><b>USA TODAY blocks AI crawlers</b><br>so ChatGPT shouldn't read usatoday.com directly</div></div>
+    <div class="lock-item"><div class="ico">❓</div><div><b>But does the reporting still reach readers?</b><br>And if so, whose name is on it?</div></div>
+  </div>
+</section>
+
+<!-- 5 EXEC SUMMARY -->
+<section class="slide" data-title="The answer in 30 seconds" data-notes="Speaker: Jun. Executive summary. Three numbers, one sentence each. Numbers are from 3,988 ChatGPT guest-mode answers collected Nov 23 and 24, 2026 (Charlie's Nov 24 analysis). 'Some sign of use' = a credited copy, a copy in the search results, or repeated exact phrases: 19% for 2025 stories, 29% for 2026 stories.">
+  <div class="act">The answer in 30 seconds</div>
+  <h2 class="headline">ChatGPT uses our reporting. It credits someone else.</h2>
+  <div class="stats3">
+    <div class="stat big reveal"><div class="num zero" data-count="0">0</div><div class="lbl">USA TODAY Network articles cited in about <b>4,000</b> answers</div></div>
+    <div class="stat big reveal d1"><div class="num"><span data-count="12">0</span>% → <span data-count="23">0</span>%</div><div class="lbl">answers that found a <b>copy</b> of our story on another site (2025 vs 2026 stories)</div></div>
+    <div class="stat big reveal d2"><div class="num"><span data-count="463">0</span></div><div class="lbl">times ChatGPT credited <b>Yahoo</b>, our top “source” (AOL: 223)</div></div>
+  </div>
+  <div class="callout reveal d3"><b>Bottom line:</b> blocking crawlers protects usatoday.com, but our journalism reaches AI through syndicated and copied versions, and those sites get the name.</div>
+</section>
+
+<!-- 6 PROCESS -->
+<section class="slide" data-title="How we found out" data-notes="Speaker: Michael. Explain it as a mystery-shopper study: we sent a robot 'reader' into ChatGPT 4,000 times and checked every receipt. Click each step to show detail. Technical specifics: 3,992 stories (1,992 from 2025, 2,000 from Jan to Oct 2026); questions generated by a free LLM API; ChatGPT guest mode with web search; up to 25 parallel browser workers on a 32 GB PC; 43,576 search results; copy = same headline, similarity 0.92 or more with matching numbers and months; text reuse = 4 or more shared five-word strings.">
+  <div class="act">Act 3 · How we found out</div>
+  <h2 class="headline">A “mystery shopper” for AI: we asked ChatGPT about our stories 4,000 times.</h2>
+  <div class="process">
+    <button class="step reveal" data-step="0"><div class="sn">1</div><div class="si">📰</div><div class="st">Pick stories</div><div class="sv" ><span data-count="3992">0</span> stories</div></button>
+    <div class="conn reveal d1"></div>
+    <button class="step reveal d1" data-step="1"><div class="sn">2</div><div class="si">🙋</div><div class="st">Ask like Linda</div><div class="sv">1 question each</div></button>
+    <div class="conn reveal d2"></div>
+    <button class="step reveal d2" data-step="2"><div class="sn">3</div><div class="si">🤖</div><div class="st">Let ChatGPT answer</div><div class="sv">25 robot readers</div></button>
+    <div class="conn reveal d3"></div>
+    <button class="step reveal d3" data-step="3"><div class="sn">4</div><div class="si">🧾</div><div class="st">Collect every source</div><div class="sv"><span data-count="43576">0</span> results</div></button>
+    <div class="conn reveal d4"></div>
+    <button class="step reveal d4" data-step="4"><div class="sn">5</div><div class="si">🔍</div><div class="st">Check: is it ours?</div><div class="sv">copies + exact words</div></button>
+  </div>
+  <div class="step-detail reveal d4" id="stepDetail"><div class="sd-title">Click any step to see what happens there</div><div class="sd-body">Every step runs automatically. A person starts the run; the pipeline does the rest.</div></div>
+</section>
+
+<!-- 7 WHAT COUNTS -->
+<section class="slide" data-title="What counts as 'used'" data-notes="Speaker: Michael. Business translation of the scoring. Emphasize the lesson: a 'similarity score' looks impressive but proves little, because every question was about the story, so every answer is on topic. Embedding similarity was 0.8 or higher for 46% of answers that had no copy in the sources. We switched to two harder signals.">
+  <div class="act">Act 3 · How we found out</div>
+  <h2 class="headline">We only count it when there's evidence, not a hunch.</h2>
+  <div class="evidence">
+    <div class="ev reveal"><div class="ev-tag good">Strong evidence</div><h3>A copy in the sources</h3><p>One of the pages ChatGPT read is our story on another site, with the same headline.</p><div class="ev-ex">Example: our story, reposted on Yahoo, appears in ChatGPT's search results.</div></div>
+    <div class="ev reveal d1"><div class="ev-tag good">Strong evidence</div><h3>Our exact words</h3><p>The answer repeats four or more five-word phrases from our article.</p><div class="ev-ex">A different but similar story hits this bar only 0.5% of the time, so it isn't chance.</div></div>
+    <div class="ev reveal d2 dim"><div class="ev-tag bad">Not enough on its own</div><h3>“Sounds similar”</h3><p>An AI similarity score. Every answer is about our story, so the score is almost always high.</p><div class="ev-ex">46% of answers with no copy in the sources still scored 0.8 or higher.</div></div>
+  </div>
+</section>
+
+<!-- 8 FINDING 1 -->
+<section class="slide" data-title="Finding 1: Zero credit" data-notes="Speaker: Charlie. 6,366 source labels (the small site name after a sentence, like 'Yahoo Sports +2') across 3,988 answers, pointing to 2,599 sites. None names any of the 292 USA TODAY Network sites. Of 3,047 hyperlinks, 6 went to Network sites: 4 newspaper home pages, 1 paid contributor post, 1 ticket page; no news articles. Toggle between labels and links. When an answer cites a copy, its text names the paper or USA TODAY in only about 1 in 4 cases.">
+  <div class="act">Act 4 · What we found</div>
+  <div class="finding-num">Finding 1</div>
+  <h2 class="headline">Yahoo and AOL get the credit. USA TODAY gets <span class="zero">zero</span>.</h2>
+  <div class="two-col f1">
+    <div class="chart-card reveal">
+      <div class="chart-title">Sites ChatGPT named most as a source <span class="muted">(source labels, ~4,000 answers)</span></div>
+      <div class="hbars" id="creditBars">
+        <div class="hb partner" data-v="463"><span class="hb-l">Yahoo</span><span class="hb-b"></span><span class="hb-v">463</span></div>
+        <div class="hb partner" data-v="223"><span class="hb-l">AOL</span><span class="hb-b"></span><span class="hb-v">223</span></div>
+        <div class="hb" data-v="89"><span class="hb-l">Sports Illustrated</span><span class="hb-b"></span><span class="hb-v">89</span></div>
+        <div class="hb" data-v="64"><span class="hb-l">CBS Sports</span><span class="hb-b"></span><span class="hb-v">64</span></div>
+        <div class="hb" data-v="60"><span class="hb-l">On3</span><span class="hb-b"></span><span class="hb-v">60</span></div>
+        <div class="hb" data-v="59"><span class="hb-l">NFL.com</span><span class="hb-b"></span><span class="hb-v">59</span></div>
+        <div class="hb copier" data-v="54"><span class="hb-l">Blue Water Healthy Living</span><span class="hb-b"></span><span class="hb-v">54</span></div>
+        <div class="hb us" data-v="0"><span class="hb-l">All 292 USA TODAY Network sites</span><span class="hb-b"></span><span class="hb-v">0</span></div>
+      </div>
+      <div class="legend"><span><i class="lg partner"></i>Syndication partner (holds copies)</span><span><i class="lg copier"></i>Non-partner copy site</span><span><i class="lg other"></i>Other publisher</span></div>
+    </div>
+    <div class="side-notes reveal d2">
+      <div class="mini"><div class="mini-n">6,366</div><div>source labels checked. <b>None</b> named a USA TODAY Network site.</div></div>
+      <div class="mini"><div class="mini-n">6 / 3,047</div><div>links went to Network sites: home pages, a paid post and a ticket page. <b>No news articles.</b></div></div>
+      <div class="mini"><div class="mini-n">1 in 4</div><div>times the answer text even mentions USA TODAY when it cites a copy.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 HOW IT LEAKS -->
+<section class="slide" data-title="How the credit leaks" data-notes="Speaker: Charlie. This is the core mechanism. Walk the flow left to right. The front door is locked (crawler blocking works for usatoday.com), but the story leaves through syndication and copying, and AI credits whichever site it read. Matches the Tow Center (Columbia Journalism Review, Mar 2025) finding that ChatGPT cited a Yahoo News copy of a USA TODAY article despite the crawler block.">
+  <div class="act">Act 4 · What we found</div>
+  <h2 class="headline">Front door locked. Side door wide open.</h2>
+  <div class="leak">
+    <div class="node us reveal"><div class="ni">📰</div><b>USA TODAY story</b><span>published on usatoday.com</span></div>
+    <div class="path reveal d1">
+      <div class="lane blocked"><span class="lane-l">AI crawler</span><div class="lane-line"></div><div class="lane-x">🔒 blocked</div></div>
+      <div class="lane open"><span class="lane-l">Syndication &amp; copies</span><div class="lane-line"><i class="packet"></i></div></div>
+    </div>
+    <div class="node copy reveal d2"><div class="ni">📄</div><b>Copy on Yahoo, AOL, or a non-partner site</b><span>same story, different name</span></div>
+    <div class="path short reveal d3"><div class="lane open"><div class="lane-line"><i class="packet"></i></div></div></div>
+    <div class="node ai reveal d3"><div class="ni">🤖</div><b>ChatGPT reads the copy</b><span>and credits that site</span></div>
+    <div class="path short reveal d4"><div class="lane open"><div class="lane-line"><i class="packet"></i></div></div></div>
+    <div class="node reader reveal d4"><div class="ni">👩</div><b>Linda</b><span>sees “Yahoo News”</span></div>
+  </div>
+  <div class="callout reveal d4">When ChatGPT finds a copy, it credits the copy site <b>more than half the time</b>. Industry researchers saw the same pattern (Tow Center, CJR, March 2025).</div>
+</section>
+
+<!-- 10 FINDING 2 -->
+<section class="slide" data-title="Finding 2: Copies doubled" data-notes="Speaker: Charlie or Yuxian. Copy in the search results: 11.6% for 2025 stories vs 23.2% for 2026. Copy site cited in the answer: 6.3% vs 13.9% (upper bound; 4.0% and 9.1% when the copy is the single result from that site). Part of the gap is the 'question needs a year' issue: excluding answers that drifted to later years, 2025 rises to 13.9%, still far below 2026. Use the toggle to show the doubling holds in every large section.">
+  <div class="act">Act 4 · What we found</div>
+  <div class="finding-num">Finding 2</div>
+  <h2 class="headline">Copies of our stories in ChatGPT's sources <em>doubled</em> in a year.</h2>
+  <div class="toggle-row reveal" id="secToggle">
+    <button class="tg on" data-k="all">All stories</button><button class="tg" data-k="sports">Sports</button><button class="tg" data-k="news">News</button><button class="tg" data-k="life">Life</button><button class="tg" data-k="ent">Entertainment</button>
+  </div>
+  <div class="vbars-wrap reveal d1">
+    <div class="vbars" id="copyBars">
+      <div class="vb y25"><div class="vb-bar"><span class="vb-v">11.6%</span></div><div class="vb-l">2025 stories</div></div>
+      <div class="vb y26"><div class="vb-bar"><span class="vb-v">23.2%</span></div><div class="vb-l">2026 stories</div></div>
+    </div>
+    <div class="vb-side">
+      <div class="mini"><div class="mini-n" id="copyX">2.0×</div><div>more answers found a copy of our story among their sources</div></div>
+      <div class="mini"><div class="mini-n">6% → 14%</div><div>answers that <b>credited</b> the copy site (all stories)</div></div>
+      <div class="fine">Share of answers with a same-headline copy in ChatGPT's search results. ~2,000 answers per year.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FINDING 3 -->
+<section class="slide" data-title="Finding 3: Yahoo to AOL" data-notes="Speaker: Charlie. Three periods by the month the story ran. Jan to Jul 2025: copies on Yahoo outside Yahoo Sports. Aug 2025 to Mar 2026: almost none outside Yahoo Sports. From Apr 2026: AOL, peaking at 29.1%. Each month has 166 to 200 answers, so one month can move a few points by chance. Two explanations we can't separate: AOL removes articles after some months, or syndication deals changed. We asked USA TODAY at the Dec 2 meeting; add their answer if we have one.">
+  <div class="act">Act 4 · What we found</div>
+  <div class="finding-num">Finding 3</div>
+  <h2 class="headline">Where the copies live changed, and it lines up with two dates.</h2>
+  <div class="timeline reveal">
+    <div class="tl-axis"><span style="left:0">Jan 2025</span><span style="left:28.6%">Jul 2025</span><span style="left:57.1%">Jan 2026</span><span style="left:71.4%">Apr 2026</span><span style="left:100%">Oct 2026</span></div>
+    <div class="tl-band b1"><div class="tl-name">Yahoo News</div><div class="tl-sub">Copies on Yahoo outside sports<br><b>12.7%</b> of answers in Jan 2025</div></div>
+    <div class="tl-band b2"><div class="tl-name">Yahoo Sports only</div><div class="tl-sub">Almost no copies outside Yahoo Sports</div></div>
+    <div class="tl-band b3"><div class="tl-name">AOL</div><div class="tl-sub">AOL takes over<br>peaks at <b>29.1%</b></div></div>
+    <div class="tl-marker m1"><span>~Aug 2025</span></div>
+    <div class="tl-marker m2"><span>~Apr 2026</span></div>
+  </div>
+  <div class="two-col q-row reveal d2">
+    <div class="qcard"><div class="qk">Possibility A</div>AOL removes articles after some months, so older copies disappear.</div>
+    <div class="qcard"><div class="qk">Possibility B</div>Syndication deals with Yahoo and AOL changed around those dates.</div>
+  </div>
+  <div class="fine reveal d3">Stories by publish month. Band heights are approximate. Our data can't tell A from B. Only USA TODAY's partnership records can. Each month has 166–200 answers.</div>
+</section>
+
+<!-- 12 FINDING 4 -->
+<section class="slide" data-title="Finding 4: Unknown copier" data-notes="Speaker: Charlie or Yuxian. bluewaterhealthyliving.com: self-described independent online magazine in Port Huron, Michigan (GBS Media LLC). Same-headline copies of 80 sampled stories (19 from 2025, 61 from 2026). Third-largest copy site after Yahoo and AOL; named in 54 source labels, ahead of CBS News. Say clearly: we are not claiming the copies are unlicensed. We asked USA TODAY whether it's a partner.">
+  <div class="act">Act 4 · What we found</div>
+  <div class="finding-num">Finding 4</div>
+  <h2 class="headline">A non-partner site is the #3 home for our copies.</h2>
+  <div class="two-col">
+    <div class="copier-card reveal">
+      <div class="cc-domain">bluewaterhealthyliving.com</div>
+      <div class="cc-desc">Independent online magazine · Port Huron, Michigan</div>
+      <div class="cc-stats">
+        <div><div class="num" data-count="80">0</div><div class="lbl">of our sampled stories copied<br><span class="muted">19 from 2025 · 61 from 2026</span></div></div>
+        <div><div class="num" data-count="54">0</div><div class="lbl">times ChatGPT named it as the source</div></div>
+      </div>
+      <div class="badge-warn">Not on the partner list</div>
+    </div>
+    <div class="rank reveal d2">
+      <div class="chart-title">Largest homes for copies of our stories</div>
+      <div class="rank-row"><span class="rk">1</span>Yahoo <span class="tag ok">partner</span></div>
+      <div class="rank-row"><span class="rk">2</span>AOL <span class="tag ok">partner</span></div>
+      <div class="rank-row hl-row"><span class="rk">3</span>Blue Water Healthy Living <span class="tag no">not a partner</span></div>
+      <p class="fine">We can't tell from our data whether these copies are licensed. If they aren't, a small site is earning AI credit, and possibly traffic, from USA TODAY reporting. If there's one, there are likely more, and today nobody is watching.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 FINDING 5 -->
+<section class="slide" data-title="Finding 5: Our words" data-notes="Speaker: Charlie or Yuxian. Text reuse = 4 or more shared five-word strings with our article. Copy cited 37.5% (151 of 403); copy found not cited 18.2% (53 of 292); no copy found 8.2% (269 of 3,293); control (most similar other article) 0.5%. Hover each bar. Caveat: in no-copy cases, we read 14 of 269 and the shared phrases were mostly names and facts from common sources like press releases or court rulings. Overall sign of use: 19% for 2025 stories, 29% for 2026.">
+  <div class="act">Act 4 · What we found</div>
+  <div class="finding-num">Finding 5</div>
+  <h2 class="headline">When ChatGPT reads a copy, it repeats our exact words.</h2>
+  <div class="two-col f5">
+    <div class="chart-card reveal">
+      <div class="chart-title">Answers that repeat our exact phrases</div>
+      <div class="hbars pct" id="reuseBars">
+        <div class="hb partner" data-v="37.5" title="151 of 403 answers"><span class="hb-l">Copy cited</span><span class="hb-b"></span><span class="hb-v">38%</span></div>
+        <div class="hb mid" data-v="18.2" title="53 of 292 answers"><span class="hb-l">Copy found, not cited</span><span class="hb-b"></span><span class="hb-v">18%</span></div>
+        <div class="hb" data-v="8.2" title="269 of 3,293 answers"><span class="hb-l">No copy found</span><span class="hb-b"></span><span class="hb-v">8%</span></div>
+        <div class="hb us" data-v="0.5" title="18 of 3,906: same answers scored against a different, similar story"><span class="hb-l">Control: a different story</span><span class="hb-b"></span><span class="hb-v">0.5%</span></div>
+      </div>
+      <div class="fine">Hover a bar for counts. Shared phrases can also come from a common source, like a press release.</div>
+    </div>
+    <div class="side-notes reveal d2">
+      <div class="chart-title">Any sign ChatGPT used our story</div>
+      <div class="people" id="people25"><div class="pp-l">2025 stories · <b>1 in 5</b></div><div class="pp-row" data-n="2"></div></div>
+      <div class="people" id="people26"><div class="pp-l">2026 stories · <b>3 in 10</b></div><div class="pp-row" data-n="3"></div></div>
+      <div class="fine">A credited copy, a copy in the sources, or repeated exact phrases. 19% and 29% of answers.</div>
+    </div>
+  </div>
+  <div class="callout reveal d3">The more often ChatGPT can see a copy of our story, <b>the more of our actual words end up in its answer</b>, under someone else's name.</div>
+</section>
+
+<!-- 14 BUSINESS IMPACT -->
+<section class="slide" data-title="What it costs" data-notes="Speaker: Charlie or Yuxian (or recommendations owner). This is an ESTIMATE, labeled as such. Our data: 403 of 3,988 answers (10.1%) credited a copy site; 0 credited USA TODAY. Click-through range: Pew (Jul 2025) found 1% of people click a link inside an AI summary; Reuters Institute DNR 2026 found 42% of chatbot news users say they always or often click through. Monthly question volume is unknown, so the slider is hypothetical. Nuance: licensed syndication still pays USA TODAY, but the brand impression, the reader relationship and first-party data go to the partner.">
+  <div class="act">Act 4 · What it means</div>
+  <h2 class="headline">What's at stake: every credited copy is a reader who meets someone else's brand.</h2>
+  <div class="calc reveal">
+    <div class="calc-inputs">
+      <label>ChatGPT answers about our stories per month <span class="muted">(hypothetical)</span>
+        <input type="range" id="vol" min="10000" max="5000000" step="10000" value="1000000"><output id="volOut">1,000,000</output></label>
+      <label>Share of readers who click a source link
+        <input type="range" id="ctr" min="1" max="42" step="1" value="10"><output id="ctrOut">10%</output></label>
+      <div class="range-ends"><span>1% · Pew 2025</span><span>42% · Reuters 2026</span></div>
+      <div class="fine">Fixed from our data: <b>10.1%</b> of answers credit a copy site; <b>0%</b> credit USA TODAY.</div>
+    </div>
+    <div class="calc-out">
+      <div class="co"><div class="num" id="outImpr">0</div><div class="lbl">answers a month that put a copy site's name on our reporting</div></div>
+      <div class="co"><div class="num warn" id="outVisits">0</div><div class="lbl">reader visits a month going to the copy site instead of USA TODAY</div></div>
+      <div class="co"><div class="num zero">0</div><div class="lbl">answers that show the USA TODAY name today</div></div>
+    </div>
+  </div>
+  <div class="fine reveal d2">Estimate for discussion. Licensed syndication still earns revenue, but the brand impression, reader relationship and first-party data go to the partner.</div>
+</section>
+
+<!-- 15 BOTTLENECKS -->
+<section class="slide" data-title="Bottlenecks" data-notes="Speaker: Sandy (roadblocks, ~2 min). Two kinds of bottleneck. The business bottleneck is the big one: attribution is lost in syndication, outside usatoday.com, so crawler blocking can't fix it. The measurement bottlenecks are about resources, not ideas: free LLM API limits (200K tokens a day, so question generation takes days), ChatGPT guest limits and login walls, headless browsers get blocked so every browser window must be visible, each browser uses about 1 GB of RAM (25 workers max on a 32 GB PC; 30 froze it), no Perplexity login after the partnership ended, the partner list missed Blue Water, and no one owns the run. Click each to expand.">
+  <div class="act">Act 5 · What's holding us back</div>
+  <h2 class="headline">The real bottleneck isn't on usatoday.com. It's downstream.</h2>
+  <div class="bn-grid">
+    <div class="bn-main reveal">
+      <div class="bn-tag">#1 Business bottleneck</div>
+      <h3>Attribution gets lost in syndication</h3>
+      <p>Our stories travel to Yahoo, AOL and other sites without a signal that AI keeps. ChatGPT credits whoever it read. Blocking crawlers can't fix a leak that happens after the story leaves our site.</p>
+      <div class="bn-meter"><span style="--w:95%"></span></div><div class="fine">Impact: very high · Owner today: no one</div>
+    </div>
+    <div class="bn-list reveal d1">
+      <div class="bn-sub">Measurement bottlenecks <span class="muted">(click to expand)</span></div>
+      <details class="bn"><summary><span class="sev hi"></span>No owner, no schedule</summary><p>The pipeline only runs when a student starts it. Without an owner, the trend we found (12% → 23%) goes unwatched.</p></details>
+      <details class="bn"><summary><span class="sev hi"></span>Free AI budget caps the run</summary><p>Questions are written with a free AI service limited to 200K tokens a day, so one run of 4,000 questions takes several days. A paid key costs very little (estimate: under $10 per run).</p></details>
+      <details class="bn"><summary><span class="sev md"></span>ChatGPT limits robot readers</summary><p>Guest mode caps messages and asks to log in. Hidden browsers get blocked, so every browser runs visibly at about 1 GB of memory each: 25 at most on a 32 GB PC (30 froze it). The last run took 2 days.</p></details>
+      <details class="bn"><summary><span class="sev md"></span>Only one AI, only guest mode</summary><p>Perplexity needs a login and our partnership access ended. Logged-in ChatGPT, Google AI and Microsoft Copilot are untested.</p></details>
+      <details class="bn"><summary><span class="sev lo"></span>Partner list and questions need upkeep</summary><p>The partner list missed Blue Water. Questions without a year let 21% of answers about 2025 stories drift to 2026 events.</p></details>
+    </div>
+  </div>
+  <div class="bn-strip reveal d3">
+    <div><b>~2 days</b>to collect 4,000 answers</div>
+    <div><b>200K</b>free AI tokens a day</div>
+    <div><b>25</b>browsers max on a 32 GB PC</div>
+    <div><b>1</b>AI platform tested</div>
+    <div><b>0</b>people assigned to run it</div>
+  </div>
+</section>
+
+<!-- 16 RECOMMENDATIONS MATRIX -->
+<section class="slide" data-title="Recommendations" data-notes="Speaker: recommendations owner. Click each dot to see the recommendation, who would own it, and the first step. Lead with syndication attribution (biggest impact). Ownership suggestions are educated guesses, since we don't know USA TODAY's internal structure; frame them as 'likely owner'. Do not lead with crawler blocking: it works for usatoday.com but doesn't touch the leak.">
+  <div class="act">Act 6 · What to do</div>
+  <h2 class="headline">Six moves, ranked by impact and effort.</h2>
+  <div class="matrix-wrap">
+    <div class="matrix reveal">
+      <div class="mx-y">Impact →</div><div class="mx-x">Effort →</div>
+      <div class="mx-q q1">Quick wins</div><div class="mx-q q2">Big bets</div><div class="mx-q q3">Fill-ins</div><div class="mx-q q4">Later</div>
+      <button class="dot-r" style="left:62%;top:12%" data-r="0">1</button>
+      <button class="dot-r" style="left:22%;top:22%" data-r="1">2</button>
+      <button class="dot-r" style="left:30%;top:36%" data-r="2">3</button>
+      <button class="dot-r" style="left:12%;top:44%" data-r="3">4</button>
+      <button class="dot-r" style="left:70%;top:30%" data-r="4">5</button>
+      <button class="dot-r" style="left:40%;top:58%" data-r="5">6</button>
+    </div>
+    <div class="rec-detail reveal d1" id="recDetail"></div>
+  </div>
+</section>
+
+<!-- 17 ROADMAP -->
+<section class="slide" data-title="Roadmap" data-notes="Speaker: Sandy or recommendations owner. Simple 30 / 90 / 180 day plan. Cost figures are estimates: Groq-class API pricing for ~4,000 short questions a month is a few dollars; a dedicated 32 GB machine or cloud VM is the main cost. Licensing context: USA TODAY Co. has AI licensing deals with Perplexity (Jul 2025), Microsoft (Oct 2025) and Meta (Dec 2025), so widening the test checks whether those deals actually deliver credit. (Lawsuit against OpenAI, Oct 2026: check with Lydia before mentioning.)">
+  <div class="act">Act 6 · What to do</div>
+  <h2 class="headline">A 6-month path from finding to fixing.</h2>
+  <div class="roadmap">
+    <div class="rm reveal"><div class="rm-h"><span>First 30 days</span>Confirm</div>
+      <ul><li>Name one owner for the monitoring</li><li>Ask Yahoo and AOL what changed in Aug 2025 and Apr 2026</li><li>Check whether Blue Water is licensed</li></ul></div>
+    <div class="rm reveal d1"><div class="rm-h"><span>By 90 days</span>Fix</div>
+      <ul><li>Add attribution and link-back terms to syndication feeds</li><li>Give the pipeline a paid AI key and a dedicated machine</li><li>Run it monthly; report credit share by partner</li></ul></div>
+    <div class="rm reveal d2"><div class="rm-h"><span>By 180 days</span>Expand</div>
+      <ul><li>Test Perplexity, Microsoft Copilot, Google AI and logged-in ChatGPT</li><li>Check whether licensing deals deliver credit</li><li>Benchmark against competitors</li></ul></div>
+  </div>
+  <div class="kpi reveal d3"><div class="kpi-l">One number to watch every month</div><div class="kpi-v">Share of AI answers about our stories that credit <b>USA TODAY</b></div><div class="kpi-now">Today: <span class="zero">0%</span></div></div>
+</section>
+
+<!-- 18 BACK TO LINDA -->
+<section class="slide" data-title="Back to Linda" data-notes="Speaker: Edison (closing). Return to the persona. Same question, the answer Linda should see. This is the outcome the recommendations are aiming for: the name on the answer is ours.">
+  <div class="act">The goal</div>
+  <h2 class="headline">Same question. The name Linda should see.</h2>
+  <div class="ba">
+    <div class="ba-card reveal"><div class="ba-k bad">Today</div><p>“Social Security benefits will rise 2.8% for 2026…”</p><span class="chip">Yahoo News +2</span></div>
+    <div class="ba-arrow reveal d1">→</div>
+    <div class="ba-card good reveal d2"><div class="ba-k ok">Goal</div><p>“Social Security benefits will rise 2.8% for 2026…”</p><span class="chip us">USA TODAY</span></div>
+  </div>
+  <div class="closing reveal d3">Our journalism is already in the answer.<br><b>Let's make sure our name is too.</b></div>
+</section>
+
+<!-- 19 THANK YOU -->
+<section class="slide title-slide" data-title="Thank you" data-notes="Speaker: Edison. Thank Lydia and the USA TODAY team, and the Heinz College faculty advisors. Open for Q&A. Handover: GitHub repository with documentation, this presentation, written report (due Dec 12).">
+  <div class="title-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="grid-lines"></div></div>
+  <div class="title-inner">
+    <h1 class="display">Thank you</h1>
+    <p class="subtitle">To Lydia and the USA TODAY team, and our Heinz College faculty advisors</p>
+    <div class="handover">
+      <div><b>We're handing over</b>The pipeline code and documentation on GitHub · this presentation · the written report</div>
+      <div><b>We need from USA TODAY</b>An owner · a paid AI key and machine · answers on Yahoo, AOL and Blue Water</div>
+    </div>
+    <div class="qa">Questions?</div>
+  </div>
+</section>
+
+<!-- 20 APPENDIX METHOD -->
+<section class="slide appendix" data-title="Appendix: Method" data-notes="Appendix. For technical questions.">
+  <div class="act">Appendix A · Method detail</div>
+  <div class="app-grid">
+    <div><h4>Sample</h4><p>3,992 USA TODAY Network stories: 1,992 from 2025 and 2,000 from Jan–Oct 2026. Life stories oversampled (25%); sample weights move rates by under one point. 3,988 got an answer.</p></div>
+    <div><h4>Questions</h4><p>One per story, written by an LLM playing a daily news reader, from the headline, up to 5 keywords and the publish month. Free Groq API, three models rotated within a 200K token/day limit.</p></div>
+    <div><h4>Collection</h4><p>ChatGPT guest mode with web search, Nov 23–24, 2026. Up to 25 parallel visible browsers, random 20–30 s waits, automatic retry on login walls. Saves cited and retrieved-but-uncited URLs: 43,576 search results.</p></div>
+    <div><h4>Copy</h4><p>A page on another site whose title matches the headline at similarity ≥ 0.92, with matching numbers and month names. Agrees with partner page-text matching on 98–99% of answers.</p></div>
+    <div><h4>Cited</h4><p>A hyperlink to the page, or a source label for its site. Map links excluded. Labels show only the first site, so cited rates are a range (copy cited: 6.3–13.9% upper; 4.0–9.1% strict).</p></div>
+    <div><h4>Text reuse</h4><p>Answer shares ≥ 4 five-word strings with the article. Controls: three random same-section articles (0.01%) and the most similar other article (0.5%).</p></div>
+    <div><h4>Partner list</h4><p>Yahoo, AOL, MSN, NewsBreak, YouTube, SmartNews. Almost all partner copies are on Yahoo and AOL.</p></div>
+    <div><h4>Limits</h4><p>One question per story, asked once, guest mode only. Rewritten-headline copies are missed. 21% of 2025 answers drifted to later years. ~10% of answers asked a question back.</p></div>
+  </div>
+</section>
+
+<!-- 21 SOURCES -->
+<section class="slide appendix" data-title="Appendix: Sources" data-notes="Sources slide.">
+  <div class="act">Appendix B · Sources</div>
+  <ol class="sources">
+    <li>Capstone team analysis of 3,988 ChatGPT guest-mode answers, collected Nov 23–24, 2026 (C. Sun, analysis report, Nov 24, 2026).</li>
+    <li>TechCrunch, “ChatGPT reaches 900M weekly active users,” Feb 27, 2026. <a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" target="_blank">techcrunch.com</a></li>
+    <li>Reuters Institute, <i>Digital News Report 2026</i>, executive summary, Jun 2026. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary" target="_blank">reutersinstitute.politics.ox.ac.uk</a></li>
+    <li>Pew Research Center, “Google users are less likely to click on links when an AI summary appears in the results,” Jul 22, 2025. <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank">pewresearch.org</a></li>
+    <li>Tow Center for Digital Journalism, <i>Columbia Journalism Review</i>, “AI Search Has a Citation Problem,” Mar 2025. <a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php" target="_blank">cjr.org</a></li>
+    <li>LLM Pulse, “What US news outlets do with AI bots: we analyzed 86 robots.txt files,” accessed Nov 24, 2026. <a href="https://llmpulse.ai" target="_blank">llmpulse.ai</a></li>
+    <li>bluewaterhealthyliving.com, About Us page, accessed Nov 24, 2026.</li>
+    <li>USA TODAY Co. AI licensing announcements: Perplexity (Jul 30, 2025), Microsoft (Oct 30, 2025), Meta (Dec 5, 2025).</li>
+  </ol>
+  <div class="fine">Estimates (the cost-at-stake calculator, API cost per run, ownership suggestions) are the team's own and are labeled where they appear.</div>
+</section>
+
+</main>
+</div>
+
+<div id="progress"><span></span></div>
+<div id="counter"></div>
+<button id="prevBtn" class="navbtn" aria-label="Previous slide">‹</button>
+<button id="nextBtn" class="navbtn" aria-label="Next slide">›</button>
+<aside id="notes" class="hidden"><div class="notes-h">Speaker notes <span>(press N to hide)</span></div><div id="notesBody"></div></aside>
+<div id="overview" class="hidden"></div>
+
+<script src="deck.js"></script>
+</body>
+</html>
