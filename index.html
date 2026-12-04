@@ -100,7 +100,7 @@
     <div class="sb reveal d3"><div class="sb-n">4</div><div class="sb-i">🧾</div><div class="sb-t">Save every source</div><div class="sb-d">43,576 web pages ChatGPT looked at</div></div>
     <div class="sb reveal d4"><div class="sb-n">5</div><div class="sb-i">🔍</div><div class="sb-t">Check: is it ours?</div><div class="sb-d">Did it read a copy? Did it use our exact words?</div></div>
   </div>
-  <div class="sowhat reveal d4"><div class="sw-k">Good to know</div><div class="sw-v">It runs on its own from start to finish. Today a student starts it. Going forward, <b>one person at USA TODAY</b> could run it every month.</div></div>
+  <div class="sowhat reveal d4"><div class="sw-k">Good to know</div><div class="sw-v">It runs on its own from start to finish. Today our team starts it. After handover, <b>USA TODAY</b> can run it every month.</div></div>
 </section>
 
 <section class="slide" data-title="What counts as 'used'" data-notes="Speaker: Michael. We only count a story as used when we have evidence. Two kinds of evidence: (1) a copy of our story is one of the pages ChatGPT read; (2) the answer repeats our exact words. We dropped the AI 'sounds similar' score: every question was about our story, so every answer sounds similar. 46% of answers with no copy in the sources still scored 0.8 or higher, so the score can't tell use from coincidence.">
@@ -296,86 +296,109 @@
 
 <!-- ============ PART 4 · SANDY (~2 min) ============ -->
 
-<section class="slide" data-title="Bottleneck 1: Business" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 19 and 20). The biggest bottleneck is not technical. Credit gets lost after the story leaves usatoday.com: partner copies don't carry a signal that AI keeps, and right now no one owns the problem.">
+<section class="slide" data-title="Bottleneck 1: Business" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 19 and 20). Say it plainly: the biggest bottleneck is a business one, not a technical one. Our partner agreements don't require copies to name and link back to USA TODAY in a way AI keeps. AI credits whatever site it reads. So the fix sits with partnerships and contracts, not with engineering.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">The biggest bottleneck isn't on usatoday.com.</h2>
-  <div class="bn-one reveal">
-    <div class="bn-tag">#1 Business bottleneck</div>
-    <h3>Credit gets lost when our stories are shared with partners.</h3>
-    <div class="bn-3">
-      <div><b>Partner copies</b>don't clearly name and link to USA TODAY</div>
-      <div><b>AI credits</b>whichever site it reads</div>
-      <div><b>No one</b>at USA TODAY owns this problem today</div>
-    </div>
+  <h2 class="headline">Our biggest bottleneck: partner copies don't carry our name into AI answers.</h2>
+  <div class="bn-flow">
+    <div class="bf reveal"><div class="bf-k">What's happening</div><p>Partners run our stories, but the copies don't clearly <b>name and link to</b> the USA TODAY original.</p></div>
+    <div class="bf-arrow reveal d1">→</div>
+    <div class="bf reveal d1"><div class="bf-k">Why it matters</div><p>AI credits <b>whatever site it reads</b>, so the credit goes to the partner.</p></div>
+    <div class="bf-arrow reveal d2">→</div>
+    <div class="bf fixbox reveal d2"><div class="bf-k">What fixes it</div><p>Clear <b>credit and link-back terms</b> in partner agreements.</p></div>
   </div>
-  <div class="sowhat reveal d2"><div class="sw-k">What it means</div><div class="sw-v">This is fixed with <b>partner agreements and an owner</b>, not with more technology.</div></div>
+  <div class="sowhat reveal d3"><div class="sw-k">For leadership</div><div class="sw-v">This is a <b>partnership and contract decision</b>, not a technology project.</div></div>
 </section>
 
-<section class="slide" data-title="Bottleneck 2: Measurement" data-notes="Speaker: Sandy. Our limits were mostly about resources, not ideas. No owner. A free AI service limited to 200K tokens (word pieces) a day, so writing 4,000 questions takes several days; a paid key would cost a few dollars per run (our estimate). ChatGPT limits guest use and blocks hidden browsers, so every browser runs visibly, about 1 GB of memory each: 25 at most on a 32 GB PC; one run took about 2 days. Only guest-mode ChatGPT was tested; Perplexity needs a login. The partner list missed Blue Water, and questions without a year let 21% of answers about 2025 stories drift to 2026 events.">
+<section class="slide" data-title="Bottleneck 2: Measurement" data-notes="Speaker: Sandy. Three things limit how much and how often we can measure. (1) Handover: our team built and ran the pipeline this semester; once the project ends, it needs a home on USA TODAY's side to keep running every month and keep the partner list current. (2) The AI service that writes our questions caps daily use (200K tokens a day), so writing 4,000 questions takes several days; an API key from USA TODAY would remove that cap. (3) We could only test guest-mode ChatGPT; Perplexity needs a login, and other platforms need accounts or API access.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">What limited our testing, and how to fix it.</h2>
-  <div class="bn-cards">
-    <div class="bc2 reveal"><div class="sev hi"></div><h4>No owner</h4><p>It only runs when a student starts it.</p><div class="fix">Fix: name one owner</div></div>
-    <div class="bc2 reveal d1"><div class="sev hi"></div><h4>Free AI budget</h4><p>Writing 4,000 questions takes days.</p><div class="fix">Fix: a paid key, a few dollars a run</div></div>
-    <div class="bc2 reveal d2"><div class="sev md"></div><h4>ChatGPT limits robots</h4><p>One run took about 2 days on one PC.</p><div class="fix">Fix: a dedicated computer</div></div>
-    <div class="bc2 reveal d3"><div class="sev md"></div><h4>Only one AI tested</h4><p>Guest-mode ChatGPT only.</p><div class="fix">Fix: add Perplexity, Copilot, Google AI</div></div>
-    <div class="bc2 reveal d4"><div class="sev lo"></div><h4>Lists need updating</h4><p>Partner list missed Blue Water.</p><div class="fix">Fix: update it monthly</div></div>
+  <h2 class="headline">What limits our measurement, and what would help.</h2>
+  <div class="lim3">
+    <div class="lim reveal">
+      <div class="lim-i">🔁</div>
+      <h3>The pipeline needs a home after handover</h3>
+      <div class="lim-row"><span>Today</span>Our student team runs it. The project ends this month.</div>
+      <div class="lim-row help"><span>What helps</span>A team at USA TODAY runs it monthly and keeps the partner list up to date.</div>
+    </div>
+    <div class="lim reveal d1">
+      <div class="lim-i">⏳</div>
+      <h3>AI service limits slow each run</h3>
+      <div class="lim-row"><span>Today</span>The AI service that writes our questions caps daily use, so one run takes several days.</div>
+      <div class="lim-row help"><span>What helps</span>An API key from USA TODAY. Questions for a full run in hours.</div>
+    </div>
+    <div class="lim reveal d2">
+      <div class="lim-i">🧭</div>
+      <h3>We could only test ChatGPT</h3>
+      <div class="lim-row"><span>Today</span>Other AI tools need a login or API access we didn't have.</div>
+      <div class="lim-row help"><span>What helps</span>Accounts or API keys for Perplexity, Copilot and Google AI.</div>
+    </div>
   </div>
 </section>
 
 <!-- ============ PART 5 · RECOMMENDATIONS (~4 min) ============ -->
 
-<section class="slide" data-title="Recommendations overview" data-notes="Speaker: recommendations owner (about 4 minutes for slides 21 to 25). Six recommendations, sorted by how much they help and how hard they are. Start top left: high impact, low effort. Owners on the next slides are our best guess, since we don't know USA TODAY's internal teams.">
+<section class="slide" data-title="Recommendations overview" data-notes="Speaker: recommendations owner (about 4 minutes for slides 21 to 24). Six recommendations, sorted by how much they help and how much effort they take. Start top left: high impact, low effort. Suggested owners on the next slides are our best guess.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">Six recommendations, by impact and effort.</h2>
   <div class="matrix2 reveal">
-    <div class="mq q-hl"><div class="mq-h">High impact · Low effort</div><div class="mq-i"><span>2</span>Ask Yahoo and AOL what changed</div><div class="mq-i"><span>3</span>Check non-partner copy sites</div><div class="mq-i"><span>4</span>Name an owner, run it monthly</div></div>
-    <div class="mq q-hh"><div class="mq-h">High impact · High effort</div><div class="mq-i"><span>1</span>Put our name on partner copies</div><div class="mq-i"><span>5</span>Test more AI platforms</div></div>
-    <div class="mq q-ll"><div class="mq-h">Lower impact · Low effort</div><div class="mq-i"><span>6</span>Keep blocking AI bots, but don't rely on it alone</div></div>
-    <div class="mq q-lh"><div class="mq-h">Low impact · High effort</div><div class="mq-empty">None. Nothing we recommend falls here.</div></div>
+    <div class="mq q-hl"><div class="mq-h">High impact · Low effort</div><ul class="mq-l"><li>Review syndication terms with Yahoo and AOL</li><li>Monitor copies on non-partner sites</li><li>Hand over the pipeline and run it monthly</li></ul></div>
+    <div class="mq q-hh"><div class="mq-h">High impact · Higher effort</div><ul class="mq-l"><li>Require credit and a link on partner copies</li><li>Test more AI platforms</li></ul></div>
+    <div class="mq q-ll"><div class="mq-h">Lower impact · Low effort</div><ul class="mq-l"><li>Pair bot blocking with partner terms</li></ul></div>
+    <div class="mq q-lh"><div class="mq-h">Low impact · High effort</div><div class="mq-empty">Nothing we recommend falls here.</div></div>
     <div class="ax ay">Impact ↑</div><div class="ax ax2">Effort →</div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations 1–2" data-notes="Speaker: recommendations owner. 1 is the most important: it fixes the leak at its source. 2 is a quick question that tells us which explanation for the Yahoo-to-AOL shift is true.">
+<section class="slide" data-title="Recommendations: credit" data-notes="Speaker: recommendations owner. First, fix the credit at its source: partner copies should name USA TODAY and link to the original article. Second, review the syndication terms with Yahoo and AOL: when did terms change around Aug 2025 and Apr 2026, and how long do partners keep our stories? That answers which explanation for the shift is true.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">Fix the credit at the source.</h2>
   <div class="rec2">
-    <div class="rc reveal"><div class="rc-n">1</div><h3>Put our name on every partner copy</h3><p class="rc-why">Yahoo and AOL get our credit because their copies don't clearly point back to us.</p><div class="rc-do"><b>First step:</b> ask partners to show “Originally published by USA TODAY” with a link back, on every copy.</div><div class="rc-meta"><span>Impact: very high</span><span>Owner: partnerships</span></div></div>
-    <div class="rc reveal d1"><div class="rc-n">2</div><h3>Ask Yahoo and AOL what changed</h3><p class="rc-why">The shifts in Aug 2025 and Apr 2026 may come from deal changes, or from AOL removing older stories.</p><div class="rc-do"><b>First step:</b> pull deal start and end dates for each partner. We can match them to our data in a day.</div><div class="rc-meta"><span>Impact: high</span><span>Owner: partnerships</span></div></div>
+    <div class="rc reveal"><div class="rc-tag">Partnerships</div><h3>Require credit and a link on partner copies</h3>
+      <ul class="rc-l"><li><b>Why:</b> Yahoo and AOL get the credit because their copies don't clearly point back to us.</li><li><b>Suggested step:</b> every copy shows “Originally published by USA TODAY” with a link to the original USA TODAY article.</li></ul>
+      <div class="rc-meta"><span class="hi">Very high impact</span><span>Medium effort</span></div></div>
+    <div class="rc reveal d1"><div class="rc-tag">Partnerships</div><h3>Review syndication terms with Yahoo and AOL</h3>
+      <ul class="rc-l"><li><b>Why:</b> where our copies live shifted around Aug 2025 and Apr 2026.</li><li><b>Suggested step:</b> confirm when terms changed and how long partners keep our stories. We can match the dates to our data.</li></ul>
+      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations 3–4" data-notes="Speaker: recommendations owner. 3 deals with copy sites we don't know about. 4 keeps the monitoring alive: the pipeline is built, it only needs a person and a small budget.">
+<section class="slide" data-title="Recommendations: monitoring" data-notes="Speaker: recommendations owner. Keep watching. Monitor copies on sites that aren't partners, like Blue Water. And hand the pipeline over so it runs every month; Lui's team is the natural owner (confirm with the client). The monthly run should include updating the partner list so new copy sites get flagged.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">Keep watching, every month.</h2>
   <div class="rec2">
-    <div class="rc reveal"><div class="rc-n">3</div><h3>Check copies on non-partner sites</h3><p class="rc-why">Blue Water carries 80 of our stories and was credited 54 times.</p><div class="rc-do"><b>First step:</b> confirm if it's licensed, and review new copy sites each month.</div><div class="rc-meta"><span>Impact: high</span><span>Owner: legal & licensing</span></div></div>
-    <div class="rc reveal d1"><div class="rc-n">4</div><h3>Name an owner and run it monthly</h3><p class="rc-why">Copies doubled in a year, and no one is watching.</p><div class="rc-do"><b>First step:</b> one owner, a paid AI key and a dedicated computer. Report one number monthly.</div><div class="rc-meta"><span>Impact: high</span><span>Owner: audience or data team</span></div></div>
+    <div class="rc reveal"><div class="rc-tag">Legal & licensing</div><h3>Monitor copies on non-partner sites</h3>
+      <ul class="rc-l"><li><b>Why:</b> Blue Water carries 80 of our stories and was credited 54 times.</li><li><b>Suggested step:</b> confirm whether it's licensed, and review new copy sites the pipeline flags each month.</li></ul>
+      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
+    <div class="rc reveal d1"><div class="rc-tag">Lui's team</div><h3>Hand over the pipeline and run it monthly</h3>
+      <ul class="rc-l"><li><b>Why:</b> copies doubled in one year. A monthly run shows whether that keeps growing.</li><li><b>Suggested step:</b> run it each month, and update the partner list at the same time.</li></ul>
+      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations 5–6" data-notes="Speaker: recommendations owner. 5: USA TODAY has AI licensing deals with Perplexity (Jul 2025), Microsoft (Oct 2025) and Meta (Dec 2025). Testing those platforms shows whether the deals actually deliver credit. 6: blocking AI bots works for usatoday.com, so keep it, but it doesn't touch the copies.">
+<section class="slide" data-title="Recommendations: look wider" data-notes="Speaker: recommendations owner. USA TODAY has AI licensing deals with Perplexity (Jul 2025), Microsoft (Oct 2025) and Meta (Dec 2025). Testing those platforms shows whether the deals deliver credit; it needs accounts or API keys. Blocking AI bots works for usatoday.com, so keep it, but pair it with partner terms, since it doesn't touch the copies.">
   <div class="kicker-s">Recommendations</div>
-  <h2 class="headline">Look wider, and don't stop at blocking.</h2>
+  <h2 class="headline">Look wider, and go beyond blocking.</h2>
   <div class="rec2">
-    <div class="rc reveal"><div class="rc-n">5</div><h3>Test more AI platforms</h3><p class="rc-why">USA TODAY licenses content to Perplexity, Microsoft and Meta. Do those deals deliver credit?</p><div class="rc-do"><b>First step:</b> run the same stories on Perplexity, Copilot and Google AI, and compare.</div><div class="rc-meta"><span>Impact: high</span><span>Owner: data team</span></div></div>
-    <div class="rc reveal d1"><div class="rc-n">6</div><h3>Don't rely on blocking AI bots alone</h3><p class="rc-why">Blocking protects usatoday.com, but our stories still reach AI through copies.</p><div class="rc-do"><b>First step:</b> keep blocking, and add credit rules to partner deals.</div><div class="rc-meta"><span>Impact: medium</span><span>Owner: product & strategy</span></div></div>
+    <div class="rc reveal"><div class="rc-tag">Data team</div><h3>Test more AI platforms</h3>
+      <ul class="rc-l"><li><b>Why:</b> USA TODAY licenses content to Perplexity, Microsoft and Meta. Do those deals deliver credit?</li><li><b>Suggested step:</b> with API keys or accounts, run the same stories on Perplexity, Copilot and Google AI.</li></ul>
+      <div class="rc-meta"><span class="hi">High impact</span><span>Medium effort</span></div></div>
+    <div class="rc reveal d1"><div class="rc-tag">Product & strategy</div><h3>Pair bot blocking with partner terms</h3>
+      <ul class="rc-l"><li><b>Why:</b> blocking protects usatoday.com, but our stories still reach AI through copies.</li><li><b>Suggested step:</b> keep blocking, and add the credit terms above to partner agreements.</li></ul>
+      <div class="rc-meta"><span>Medium impact</span><span>Low effort</span></div></div>
   </div>
 </section>
 
-<section class="slide" data-title="6-month plan" data-notes="Speaker: Sandy or recommendations owner. A simple 30, 90 and 180 day plan, and one number to track every month. Costs are our estimates.">
+<section class="slide" data-title="Suggested 6-month path" data-notes="Speaker: Sandy or recommendations owner. A suggested sequence, not a mandate. Over time, the share of AI answers that credit USA TODAY is a simple way to see whether these steps are working.">
   <div class="kicker-s">Recommendations</div>
-  <h2 class="headline">A 6-month plan.</h2>
+  <h2 class="headline">A suggested path for the next six months.</h2>
   <div class="roadmap">
-    <div class="rm reveal"><div class="rm-h"><span>First 30 days</span>Confirm</div>
-      <ul><li>Name one owner</li><li>Ask Yahoo and AOL what changed</li><li>Check if Blue Water is licensed</li></ul></div>
-    <div class="rm reveal d1"><div class="rm-h"><span>By 90 days</span>Fix</div>
-      <ul><li>Add credit and link-back rules to partner deals</li><li>Fund a paid AI key and a computer</li><li>Run the check every month</li></ul></div>
-    <div class="rm reveal d2"><div class="rm-h"><span>By 180 days</span>Expand</div>
-      <ul><li>Test Perplexity, Copilot and Google AI</li><li>See if licensing deals deliver credit</li><li>Compare with competitors</li></ul></div>
+    <div class="rm reveal"><div class="rm-h"><span>Months 1–2</span>Confirm</div>
+      <ul><li>Hand over the pipeline</li><li>Review terms with Yahoo and AOL</li><li>Check whether Blue Water is licensed</li></ul></div>
+    <div class="rm reveal d1"><div class="rm-h"><span>Months 3–4</span>Improve</div>
+      <ul><li>Discuss credit and link terms with partners</li><li>Add an API key to speed up runs</li><li>Run the pipeline monthly</li></ul></div>
+    <div class="rm reveal d2"><div class="rm-h"><span>Months 5–6</span>Expand</div>
+      <ul><li>Test Perplexity, Copilot and Google AI</li><li>See whether licensing deals deliver credit</li><li>Compare with other publishers</li></ul></div>
   </div>
-  <div class="kpi reveal d3"><div class="kpi-l">One number to track</div><div class="kpi-v">Share of AI answers about our stories that name <b>USA TODAY</b></div><div class="kpi-now">Today: <span class="zero">0%</span></div></div>
+  <div class="kpi soft reveal d3"><div class="kpi-l">A helpful measure</div><div class="kpi-v">Over time, track how often AI answers about our stories <b>credit USA TODAY</b>.</div></div>
 </section>
 
 <!-- ============ PART 6 · EDISON (~1 min) ============ -->
@@ -398,7 +421,7 @@
     <p class="subtitle">To Lydia and the USA TODAY team, and our Heinz College advisors</p>
     <div class="handover">
       <div><b>We're handing over</b>The code and instructions on GitHub · this presentation · the written report</div>
-      <div><b>We need from USA TODAY</b>An owner · a small budget · answers on Yahoo, AOL and Blue Water</div>
+      <div><b>Next steps with USA TODAY</b>Pipeline handover · API access · answers on Yahoo, AOL and Blue Water</div>
     </div>
     <div class="qa">Questions?</div>
   </div>
