@@ -22,16 +22,16 @@ Team: Jun Wang · Michael (Yichen) Ji · Charlie Sun · Edison (Disheng) Lu · Y
 
 Link to a slide directly with `#<number>`, e.g. `index.html#8`. Add `?static` to the URL to turn off animations (useful for screenshots or printing to PDF).
 
-Interactive slides: the chat demo (2), clickable pipeline steps (6), section toggle (10), hover counts (13), the what's-at-stake calculator (14), expandable bottlenecks (15) and the clickable impact/effort matrix (16).
+A PDF export of every slide is in `Who-Gets-the-Credit.pdf`. To make a fresh one, open `index.html?static` in Chrome and print to PDF (landscape, no margins, background graphics on).
 
-## Storyline
+## Storyline (27 slides + 2 appendix, about 30 minutes)
 
-1. **The reader:** meet Linda, a daily news reader who now asks ChatGPT instead of searching.
-2. **The problem:** when ChatGPT uses our journalism, who gets the credit?
-3. **How we found out:** a "mystery shopper" study: 3,992 stories, one reader-style question each, every source checked.
-4. **What we found:** zero credit to USA TODAY; Yahoo and AOL credited; copies doubled; the Yahoo → AOL shift; a non-partner copy site; exact-phrase reuse; what it costs.
-5. **Bottlenecks:** attribution is lost downstream in syndication; measurement is limited by budget, access and ownership.
-6. **Recommendations:** six moves on an impact/effort matrix, a 30/90/180-day roadmap, and one KPI.
+1. **The reader (Jun, ~5 min):** meet Linda; more readers stop at the AI answer; our question; the answer in 30 seconds.
+2. **How we tested (Michael, ~6 min):** the 5-step "mystery shopper" pipeline; what counts as "used"; what "our exact words" means and why; the concern about common phrases and how we handle it.
+3. **What we found (Charlie and Yuxian, ~10 min):** five findings, each with "what it means" and "what to do"; out of every 100 answers; what this costs USA TODAY.
+4. **Bottlenecks (Sandy, ~2 min):** the business bottleneck, then the measurement limits and their fixes.
+5. **Recommendations (~4 min):** impact/effort overview, two recommendations per slide, a 6-month plan.
+6. **Close (Edison, ~1 min):** back to Linda; thank you.
 
 ## Data and sources
 
