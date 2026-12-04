@@ -296,143 +296,109 @@
 
 <!-- ============ PART 4 · SANDY (~2 min) ============ -->
 
-<section class="slide" data-title="Bottleneck 1: Business" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 19 and 20). Say it plainly: the biggest bottleneck is a business one, not a technical one. Our partner agreements don't require copies to name and link back to USA TODAY in a way AI keeps. AI credits whatever site it reads. So the fix sits with partnerships and contracts, not with engineering.">
+<section class="slide" data-title="Bottleneck 1: Business" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 19 and 20). The biggest bottleneck is a business one. Partners run our stories, but their copies don't clearly name USA TODAY or link to the original. AI credits whatever site it reads, so the credit goes to the partner. The fix is credit and link-back terms in partner agreements: a partnership decision, not a technology project.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">Our biggest bottleneck: partner copies don't carry our name into AI answers.</h2>
-  <div class="bn-flow">
-    <div class="bf reveal"><div class="bf-k">What's happening</div><p>Partners run our stories, but the copies don't clearly <b>name and link to</b> the USA TODAY original.</p></div>
-    <div class="bf-arrow reveal d1">→</div>
-    <div class="bf reveal d1"><div class="bf-k">Why it matters</div><p>AI credits <b>whatever site it reads</b>, so the credit goes to the partner.</p></div>
-    <div class="bf-arrow reveal d2">→</div>
-    <div class="bf fixbox reveal d2"><div class="bf-k">What fixes it</div><p>Clear <b>credit and link-back terms</b> in partner agreements.</p></div>
+  <h2 class="headline">Biggest bottleneck: our name gets lost in partner copies.</h2>
+  <div class="chain reveal">
+    <div class="ch"><div class="ch-i">📄</div><b>Partner copy</b><span>no clear USA TODAY name or link</span></div>
+    <div class="ch-a">→</div>
+    <div class="ch"><div class="ch-i">🤖</div><b>AI reads the copy</b><span>not usatoday.com</span></div>
+    <div class="ch-a">→</div>
+    <div class="ch bad"><div class="ch-i">🏷️</div><b>Partner gets the credit</b><span>USA TODAY: 0</span></div>
   </div>
-  <div class="sowhat reveal d3"><div class="sw-k">For leadership</div><div class="sw-v">This is a <b>partnership and contract decision</b>, not a technology project.</div></div>
+  <div class="fixbar reveal d2"><span class="fb-k">The fix</span><span class="fb-v">Credit + link-back terms in partner deals</span><span class="fb-t">A partnership decision, not a tech project</span></div>
 </section>
 
-<section class="slide" data-title="Bottleneck 2: Measurement" data-notes="Speaker: Sandy. Three things limit how much and how often we can measure. (1) Handover: our team built and ran the pipeline this semester; once the project ends, it needs a home on USA TODAY's side to keep running every month and keep the partner list current. (2) The AI service that writes our questions caps daily use (200K tokens a day), so writing 4,000 questions takes several days; an API key from USA TODAY would remove that cap. (3) We could only test guest-mode ChatGPT; Perplexity needs a login, and other platforms need accounts or API access.">
+<section class="slide" data-title="Bottleneck 2: Measurement" data-notes="Speaker: Sandy. Three limits on our measurement, each with what would help. Handover: our student team built and ran the pipeline; the project ends this month, so a USA TODAY team needs to run it monthly and keep the partner list up to date. Speed: the AI service that writes our questions caps daily use (200K tokens a day), so writing 4,000 questions takes several days; an API key from USA TODAY would cut that to hours. Coverage: we could only test guest-mode ChatGPT; Perplexity, Copilot and Google AI need accounts or API access.">
   <div class="kicker-s">Bottlenecks</div>
   <h2 class="headline">What limits our measurement, and what would help.</h2>
-  <div class="lim3">
-    <div class="lim reveal">
-      <div class="lim-i">🔁</div>
-      <h3>The pipeline needs a home after handover</h3>
-      <div class="lim-row"><span>Today</span>Our student team runs it. The project ends this month.</div>
-      <div class="lim-row help"><span>What helps</span>A team at USA TODAY runs it monthly and keeps the partner list up to date.</div>
-    </div>
-    <div class="lim reveal d1">
-      <div class="lim-i">⏳</div>
-      <h3>AI service limits slow each run</h3>
-      <div class="lim-row"><span>Today</span>The AI service that writes our questions caps daily use, so one run takes several days.</div>
-      <div class="lim-row help"><span>What helps</span>An API key from USA TODAY. Questions for a full run in hours.</div>
-    </div>
-    <div class="lim reveal d2">
-      <div class="lim-i">🧭</div>
-      <h3>We could only test ChatGPT</h3>
-      <div class="lim-row"><span>Today</span>Other AI tools need a login or API access we didn't have.</div>
-      <div class="lim-row help"><span>What helps</span>Accounts or API keys for Perplexity, Copilot and Google AI.</div>
-    </div>
+  <div class="nn">
+    <div class="nn-head"><span></span><span>Today</span><span></span><span>What would help</span></div>
+    <div class="nn-row reveal"><div class="nn-t"><i>🔁</i>Who runs it</div><div class="nn-now">Student team, until December</div><div class="nn-a">→</div><div class="nn-next">USA TODAY team, every month</div></div>
+    <div class="nn-row reveal d1"><div class="nn-t"><i>⏳</i>Speed</div><div class="nn-now">Daily AI limit: days per run</div><div class="nn-a">→</div><div class="nn-next">API key: hours per run</div></div>
+    <div class="nn-row reveal d2"><div class="nn-t"><i>🧭</i>Coverage</div><div class="nn-now">ChatGPT only</div><div class="nn-a">→</div><div class="nn-next">+ Perplexity, Copilot, Google AI</div></div>
   </div>
 </section>
 
 <!-- ============ PART 5 · RECOMMENDATIONS (~4 min) ============ -->
 
-<section class="slide" data-title="Recommendations overview" data-notes="Speaker: recommendations owner (about 4 minutes for slides 21 to 25). Six recommendations, sorted by how much they help and how much effort they take. Start top left: high impact, low effort. Suggested owners on the next slides are our best guess.">
+<section class="slide" data-title="Recommendations overview" data-notes="Speaker: recommendations owner (about 4 minutes for slides 21 to 24). Six recommendations, sorted by impact and effort. Start top left: high impact, low effort.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">Six recommendations, by impact and effort.</h2>
   <div class="matrix2 reveal">
-    <div class="mq q-hl"><div class="mq-h">High impact · Low effort</div><ul class="mq-l"><li>Review syndication terms with Yahoo and AOL</li><li>Monitor copies on non-partner sites</li><li>Hand over the pipeline and run it monthly</li></ul></div>
-    <div class="mq q-hh"><div class="mq-h">High impact · Higher effort</div><ul class="mq-l"><li>Require credit and a link on partner copies</li><li>Test more AI platforms</li></ul></div>
+    <div class="mq q-hl"><div class="mq-h">High impact · Low effort</div><ul class="mq-l"><li>Review Yahoo and AOL terms</li><li>Monitor non-partner copy sites</li><li>Run the pipeline monthly</li></ul></div>
+    <div class="mq q-hh"><div class="mq-h">High impact · Higher effort</div><ul class="mq-l"><li>Require credit + link on copies</li><li>Test more AI platforms</li></ul></div>
     <div class="mq q-ll"><div class="mq-h">Lower impact · Low effort</div><ul class="mq-l"><li>Pair bot blocking with partner terms</li></ul></div>
-    <div class="mq q-lh"><div class="mq-h">Low impact · High effort</div><div class="mq-empty">Nothing we recommend falls here.</div></div>
+    <div class="mq q-lh"><div class="mq-h">Low impact · High effort</div><div class="mq-empty">None</div></div>
     <div class="ax ay">Impact ↑</div><div class="ax ax2">Effort →</div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations: credit" data-notes="Speaker: recommendations owner. First, fix the credit at its source: partner copies should name USA TODAY and link to the original article. Second, review the syndication terms with Yahoo and AOL: when did terms change around Aug 2025 and Apr 2026, and how long do partners keep our stories? That answers which explanation for the shift is true.">
+<section class="slide" data-title="Recommendations: fix the credit" data-notes="Speaker: recommendations owner. Fix the credit at the source. (1) Require credit and a link on partner copies: every copy shows 'Originally published by USA TODAY' and links to the original USA TODAY article. Owner: partnerships. (2) Review syndication terms with Yahoo and AOL: confirm when terms changed (around Aug 2025 and Apr 2026) and how long partners keep our stories. Owner: partnerships. (3) Pair bot blocking with partner terms: blocking protects usatoday.com but doesn't touch copies, so keep it and add credit terms. Owner: product and strategy.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">Fix the credit at the source.</h2>
-  <div class="rec2">
-    <div class="rc reveal"><div class="rc-tag">Partnerships</div><h3>Require credit and a link on partner copies</h3>
-      <ul class="rc-l"><li><b>Why:</b> Yahoo and AOL get the credit because their copies don't clearly point back to us.</li><li><b>Suggested step:</b> every copy shows “Originally published by USA TODAY” with a link to the original USA TODAY article.</li></ul>
-      <div class="rc-meta"><span class="hi">Very high impact</span><span>Medium effort</span></div></div>
-    <div class="rc reveal d1"><div class="rc-tag">Partnerships</div><h3>Review syndication terms with Yahoo and AOL</h3>
-      <ul class="rc-l"><li><b>Why:</b> where our copies live shifted around Aug 2025 and Apr 2026.</li><li><b>Suggested step:</b> confirm when terms changed and how long partners keep our stories. We can match the dates to our data.</li></ul>
-      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
+  <div class="rec3">
+    <div class="r3 reveal"><div class="r3-i">🔗</div><h3>Require credit + link on partner copies</h3><div class="r3-row"><span class="why">Why</span>Yahoo: 463 credits. USA TODAY: 0.</div><div class="r3-row"><span class="do">Do</span>“Originally published by USA TODAY” + link to original</div><div class="r3-tag">Partnerships · Very high impact</div></div>
+    <div class="r3 reveal d1"><div class="r3-i">📑</div><h3>Review Yahoo and AOL terms</h3><div class="r3-row"><span class="why">Why</span>Copies shifted in Aug 2025 and Apr 2026</div><div class="r3-row"><span class="do">Do</span>Confirm term dates and how long stories stay up</div><div class="r3-tag">Partnerships · High impact</div></div>
+    <div class="r3 reveal d2"><div class="r3-i">🛡️</div><h3>Pair bot blocking with partner terms</h3><div class="r3-row"><span class="why">Why</span>Blocking misses the copies</div><div class="r3-row"><span class="do">Do</span>Keep blocking + add credit terms</div><div class="r3-tag">Product & strategy · Medium impact</div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations: monitoring" data-notes="Speaker: recommendations owner. Keep watching. Monitor copies on sites that aren't partners, like Blue Water. And hand the pipeline over so it runs every month; Lui's team is the natural owner (confirm with the client). The monthly run should include updating the partner list so new copy sites get flagged.">
+<section class="slide" data-title="Recommendations: keep watching" data-notes="Speaker: recommendations owner. Keep watching, and look wider. (1) Monitor non-partner copy sites: Blue Water carries 80 of our stories and was credited 54 times; check its license and review new copy sites the pipeline flags each month. Owner: legal and licensing. (2) Run the pipeline monthly: copies doubled in a year; Lui's team runs it and updates the partner list. (3) Test more AI platforms: USA TODAY licenses content to Perplexity, Microsoft and Meta; with accounts or API keys, run the same stories there and compare credit. Owner: data team.">
   <div class="kicker-s">Recommendations</div>
-  <h2 class="headline">Keep watching, every month.</h2>
-  <div class="rec2">
-    <div class="rc reveal"><div class="rc-tag">Legal & licensing</div><h3>Monitor copies on non-partner sites</h3>
-      <ul class="rc-l"><li><b>Why:</b> Blue Water carries 80 of our stories and was credited 54 times.</li><li><b>Suggested step:</b> confirm whether it's licensed, and review new copy sites the pipeline flags each month.</li></ul>
-      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
-    <div class="rc reveal d1"><div class="rc-tag">Lui's team</div><h3>Hand over the pipeline and run it monthly</h3>
-      <ul class="rc-l"><li><b>Why:</b> copies doubled in one year. A monthly run shows whether that keeps growing.</li><li><b>Suggested step:</b> run it each month, and update the partner list at the same time.</li></ul>
-      <div class="rc-meta"><span class="hi">High impact</span><span>Low effort</span></div></div>
+  <h2 class="headline">Keep watching, and look wider.</h2>
+  <div class="rec3">
+    <div class="r3 reveal"><div class="r3-i">🔍</div><h3>Monitor non-partner copy sites</h3><div class="r3-row"><span class="why">Why</span>Blue Water: 80 stories, 54 credits</div><div class="r3-row"><span class="do">Do</span>Check license; review new sites monthly</div><div class="r3-tag">Legal & licensing · High impact</div></div>
+    <div class="r3 reveal d1"><div class="r3-i">📅</div><h3>Run the pipeline monthly</h3><div class="r3-row"><span class="why">Why</span>Copies doubled in one year</div><div class="r3-row"><span class="do">Do</span>Monthly run + partner list update</div><div class="r3-tag">Lui's team · High impact</div></div>
+    <div class="r3 reveal d2"><div class="r3-i">🧪</div><h3>Test more AI platforms</h3><div class="r3-row"><span class="why">Why</span>Do licensing deals bring credit?</div><div class="r3-row"><span class="do">Do</span>Same stories on Perplexity, Copilot, Google AI</div><div class="r3-tag">Data team · High impact</div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Recommendations: look wider" data-notes="Speaker: recommendations owner. USA TODAY has AI licensing deals with Perplexity (Jul 2025), Microsoft (Oct 2025) and Meta (Dec 2025). Testing those platforms shows whether the deals deliver credit; it needs accounts or API keys. Blocking AI bots works for usatoday.com, so keep it, but pair it with partner terms, since it doesn't touch the copies.">
-  <div class="kicker-s">Recommendations</div>
-  <h2 class="headline">Look wider, and go beyond blocking.</h2>
-  <div class="rec2">
-    <div class="rc reveal"><div class="rc-tag">Data team</div><h3>Test more AI platforms</h3>
-      <ul class="rc-l"><li><b>Why:</b> USA TODAY licenses content to Perplexity, Microsoft and Meta. Do those deals deliver credit?</li><li><b>Suggested step:</b> with API keys or accounts, run the same stories on Perplexity, Copilot and Google AI.</li></ul>
-      <div class="rc-meta"><span class="hi">High impact</span><span>Medium effort</span></div></div>
-    <div class="rc reveal d1"><div class="rc-tag">Product & strategy</div><h3>Pair bot blocking with partner terms</h3>
-      <ul class="rc-l"><li><b>Why:</b> blocking protects usatoday.com, but our stories still reach AI through copies.</li><li><b>Suggested step:</b> keep blocking, and add the credit terms above to partner agreements.</li></ul>
-      <div class="rc-meta"><span>Medium impact</span><span>Low effort</span></div></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Suggested 6-month path" data-notes="Speaker: Sandy or recommendations owner. A suggested sequence, not a mandate. Over time, the share of AI answers that credit USA TODAY is a simple way to see whether these steps are working.">
+<section class="slide" data-title="Suggested 6-month path" data-notes="Speaker: Sandy or recommendations owner. A suggested sequence, not a mandate. Months 1–2: hand over the pipeline, review terms with Yahoo and AOL, check whether Blue Water is licensed. Months 3–4: discuss credit and link terms with partners, add an API key, run monthly. Months 5–6: test Perplexity, Copilot and Google AI, see whether licensing deals deliver credit, compare with other publishers. Over time, the share of AI answers that credit USA TODAY shows whether it's working.">
   <div class="kicker-s">Recommendations</div>
   <h2 class="headline">A suggested path for the next six months.</h2>
-  <div class="roadmap">
-    <div class="rm reveal"><div class="rm-h"><span>Months 1–2</span>Confirm</div>
-      <ul><li>Hand over the pipeline</li><li>Review terms with Yahoo and AOL</li><li>Check whether Blue Water is licensed</li></ul></div>
-    <div class="rm reveal d1"><div class="rm-h"><span>Months 3–4</span>Improve</div>
-      <ul><li>Discuss credit and link terms with partners</li><li>Add an API key to speed up runs</li><li>Run the pipeline monthly</li></ul></div>
-    <div class="rm reveal d2"><div class="rm-h"><span>Months 5–6</span>Expand</div>
-      <ul><li>Test Perplexity, Copilot and Google AI</li><li>See whether licensing deals deliver credit</li><li>Compare with other publishers</li></ul></div>
+  <div class="tl3 reveal">
+    <div class="tl3-line"></div>
+    <div class="st3"><div class="st3-dot">1–2</div><div class="st3-h">Confirm</div><ul><li>Hand over pipeline</li><li>Review partner terms</li><li>Check Blue Water</li></ul></div>
+    <div class="st3"><div class="st3-dot v">3–4</div><div class="st3-h">Improve</div><ul><li>Credit terms with partners</li><li>Add an API key</li><li>Run monthly</li></ul></div>
+    <div class="st3"><div class="st3-dot g">5–6</div><div class="st3-h">Expand</div><ul><li>Test more AI tools</li><li>Check licensing deals</li><li>Compare publishers</li></ul></div>
   </div>
-  <div class="kpi soft reveal d3"><div class="kpi-l">A helpful measure</div><div class="kpi-v">Over time, track how often AI answers about our stories <b>credit USA TODAY</b>.</div></div>
+  <div class="tl3-m reveal d2">Track over time: how often AI answers credit <b>USA TODAY</b></div>
 </section>
 
 <!-- ============ NEXT SEMESTER · SANDY (~3 min) ============ -->
 
-<section class="slide center-slide" data-title="If we had another semester" data-notes="Speaker: Sandy (about 3 minutes for slides 26 to 29). This section is for USA TODAY and for the next student team. Two directions: make the measurement stronger, and use it to understand how AI changes readers and what USA TODAY's strategy should be.">
-  <div class="kicker-s">If we had another semester</div>
-  <div class="big-q reveal">Two questions worth a full semester</div>
-  <div class="lock-row reveal d2">
-    <div class="lock-item"><div class="ico">🔬</div><div><b>Can we measure it better?</b><br>Find the true source, and test more AI tools</div></div>
-    <div class="lock-item"><div class="ico">🧭</div><div><b>What does it mean for readers and strategy?</b><br>How AI changes reading, and what USA TODAY should do</div></div>
+<section class="slide center-slide" data-title="If we had another semester" data-notes="Speaker: Sandy (about 3 minutes for slides 25 to 28). This section is for USA TODAY and for the next student team. Two directions: make the measurement stronger, and learn how AI changes readers so USA TODAY can set its strategy.">
+  <div class="kicker-s">Looking ahead</div>
+  <div class="big-q reveal">If we had another semester</div>
+  <div class="two-dir reveal d2">
+    <div class="dir"><div class="dir-n">1</div><div class="dir-i">🔬</div><b>Measure it better</b></div>
+    <div class="dir g"><div class="dir-n">2</div><div class="dir-i">🧭</div><b>Readers and strategy</b></div>
   </div>
 </section>
 
-<section class="slide" data-title="Next: measure it better" data-notes="Speaker: Sandy. Four ways to make the measurement stronger. (1) Find the true source: fetch every page ChatGPT read and score the answer against each, so our story counts as used only when it's the closest match; this is the next scoring step in Charlie's report. (2) More AI tools and real users: logged-in ChatGPT, repeated questions, Perplexity, Microsoft Copilot, Google AI Overviews. (3) Better questions: put the year and keywords in each question; 21% of answers about 2025 stories drifted to 2026 events. (4) Compare with other publishers: are they credited by article, by home page, or through copies?">
+<section class="slide" data-title="Next: measure it better" data-notes="Speaker: Sandy. Four upgrades to the measurement. Source: today we check for a copy of our story; next, compare each answer with every page ChatGPT read and credit the closest match (the next step in Charlie's report). AI tools: today guest-mode ChatGPT; next, logged-in users, repeated questions, Perplexity, Copilot and Google AI. Questions: today based on the headline; next, add the year and keywords, since 21% of answers about 2025 stories drifted to 2026 events. Scope: today USA TODAY only; next, compare with other publishers to see if this is industry-wide.">
   <div class="kicker-s">If we had another semester</div>
-  <h2 class="headline">Direction 1: make the measurement stronger.</h2>
-  <div class="ideas">
-    <div class="idea reveal"><h3>Find the true source</h3><p class="iq">Which page did the answer really come from?</p><p>Compare each answer with every page ChatGPT read, and count our story only when it's the closest match.</p><div class="iw">More trustworthy results</div></div>
-    <div class="idea reveal d1"><h3>More AI tools, real users</h3><p class="iq">Is ChatGPT guest mode typical?</p><p>Test logged-in users, repeated questions, Perplexity, Copilot and Google AI.</p><div class="iw">Shows the full picture</div></div>
-    <div class="idea reveal d2"><h3>Better questions</h3><p class="iq">Do the questions shape the result?</p><p>Add the year and keywords. One in five answers about 2025 stories drifted to 2026.</p><div class="iw">Fewer off-target answers</div></div>
-    <div class="idea reveal d3"><h3>Compare with other publishers</h3><p class="iq">Is this only a USA TODAY problem?</p><p>See whether rivals are credited by article, by home page, or through copies.</p><div class="iw">Puts our numbers in context</div></div>
+  <h2 class="headline">Direction 1: measure it better.</h2>
+  <div class="nn">
+    <div class="nn-head"><span></span><span>This semester</span><span></span><span>Next semester</span></div>
+    <div class="nn-row reveal"><div class="nn-t"><i>🎯</i>Source</div><div class="nn-now">Was a copy read?</div><div class="nn-a">→</div><div class="nn-next">Which page was the real source?</div></div>
+    <div class="nn-row reveal d1"><div class="nn-t"><i>🤖</i>AI tools</div><div class="nn-now">ChatGPT, guest mode</div><div class="nn-a">→</div><div class="nn-next">+ logged-in, Perplexity, Copilot, Google AI</div></div>
+    <div class="nn-row reveal d2"><div class="nn-t"><i>❓</i>Questions</div><div class="nn-now">From the headline</div><div class="nn-a">→</div><div class="nn-next">+ year and keywords</div></div>
+    <div class="nn-row reveal d3"><div class="nn-t"><i>📊</i>Scope</div><div class="nn-now">USA TODAY only</div><div class="nn-a">→</div><div class="nn-next">+ other publishers</div></div>
   </div>
 </section>
 
-<section class="slide" data-title="Next: readers and strategy" data-notes="Speaker: Sandy. Four studies that turn measurement into strategy. (1) Reader study: survey or panel USA TODAY readers on how often they use AI for news, whether they notice the source, and whether they'd click; Reuters Institute 2026 found 42% of chatbot news users say they often click through to sources. (2) Is AI credit worth money: track visits from chatgpt.com, Perplexity and Copilot in USA TODAY's own analytics, and see whether cited stories bring sign-ups. (3) Do licensing deals deliver: compare credit on licensed platforms (Perplexity, Microsoft, Meta) with ChatGPT. (4) Accuracy and brand risk: the Tow Center found AI search tools cited news wrongly in over 60% of tests (Mar 2025); check whether answers drawn from copies get our facts right. (5, optional) Which stories AI uses most, by section and format, to guide content strategy.">
+<section class="slide" data-title="Next: readers and strategy" data-notes="Speaker: Sandy. Four studies, each tied to a business decision. (1) Do readers notice the source? A survey or panel of USA TODAY readers; Reuters Institute 2026 found 42% of chatbot news users say they often click through. Informs audience strategy. (2) Is AI credit worth money? Track visits from ChatGPT, Perplexity and Copilot in USA TODAY's own analytics and see if they bring sign-ups. Puts a value on credit. (3) Do licensing deals deliver credit? Compare licensed tools (Perplexity, Microsoft, Meta) with ChatGPT. Guides future AI deals. (4) Are AI answers accurate? The Tow Center found AI search tools cited news wrongly in over 60% of tests (Mar 2025); check whether answers built from copies get our facts right. Protects the brand.">
   <div class="kicker-s">If we had another semester</div>
-  <h2 class="headline">Direction 2: how AI changes readers, and what to do about it.</h2>
-  <div class="ideas">
-    <div class="idea s reveal"><h3>How do readers use AI for news?</h3><p>Survey USA TODAY readers: do they notice the source, and would they click? About 42% of chatbot news users say they often click through.</p><div class="iw">Shapes product and audience strategy</div></div>
-    <div class="idea s reveal d1"><h3>Is AI credit worth money?</h3><p>Track visits from ChatGPT, Perplexity and Copilot in USA TODAY's own analytics, and see if they bring sign-ups.</p><div class="iw">Puts a dollar value on credit</div></div>
-    <div class="idea s reveal d2"><h3>Do licensing deals deliver?</h3><p>Compare credit on licensed tools (Perplexity, Microsoft, Meta) with ChatGPT.</p><div class="iw">Guides future AI deals</div></div>
-    <div class="idea s reveal d3"><h3>Are AI answers accurate?</h3><p>AI search tools got news citations wrong in over 60% of tests. Do answers built from copies get our facts right?</p><div class="iw">Protects the brand</div></div>
+  <h2 class="headline">Direction 2: what AI means for readers and strategy.</h2>
+  <div class="qd">
+    <div class="qd-head"><span>Study question</span><span></span><span>Decision it informs</span></div>
+    <div class="qd-row reveal"><div class="qd-q"><i>👀</i>Do readers notice the source?</div><div class="qd-a">→</div><div class="qd-d">Audience strategy</div></div>
+    <div class="qd-row reveal d1"><div class="qd-q"><i>💵</i>Is AI credit worth money?</div><div class="qd-a">→</div><div class="qd-d">Value of AI credit</div></div>
+    <div class="qd-row reveal d2"><div class="qd-q"><i>🤝</i>Do licensing deals bring credit?</div><div class="qd-a">→</div><div class="qd-d">Future AI deals</div></div>
+    <div class="qd-row reveal d3"><div class="qd-q"><i>✅</i>Are AI answers accurate?</div><div class="qd-a">→</div><div class="qd-d">Brand protection</div></div>
   </div>
-  <div class="fine reveal d4" style="font-size:18px;margin-top:22px">Sources: Reuters Institute, Digital News Report 2026 (42% click through); Tow Center, Columbia Journalism Review, Mar 2025 (over 60% of citations wrong).</div>
 </section>
 
 <section class="slide" data-title="Starter kit for the next team" data-notes="Speaker: Sandy. For the next student team. What's ready on day one, three good first tasks, and what to ask USA TODAY for early. Everything is in the GitHub repository with documentation.">
