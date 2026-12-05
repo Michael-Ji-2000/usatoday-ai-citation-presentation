@@ -492,28 +492,34 @@
 
 <!-- ============ PART 4 · SANDY (~2 min) ============ -->
 
-<section class="slide" data-title="Bottleneck 1: Business" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 21 and 22). The biggest bottleneck is a business one. Partners run our stories, but their copies don't clearly name USA TODAY or link to the original. AI credits whatever site it reads, so the credit goes to the partner. The fix is credit and link-back terms in partner agreements: a partnership decision, not a technology project.">
+<section class="slide" data-title="Bottleneck 1: Access" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 21 and 22). Our biggest bottleneck is access. We have no API keys and no accounts for AI tools, so we could only test ChatGPT in guest mode, the logged-out version anyone can use. The code to test Perplexity and logged-in ChatGPT is already built, but it needs accounts. Copilot and Google AI need accounts or API access too. With API keys from USA TODAY we could test those tools, and also ask the AI directly through its API for the news and its sources, which is faster and returns the sources as clean data. One trade-off: API answers may not match what a reader sees on chatgpt.com, so the next team should run the same stories both ways and compare.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">Biggest bottleneck: our name gets lost in partner copies.</h2>
-  <div class="chain reveal">
-    <div class="ch"><div class="ch-i">📄</div><b>Partner copy</b><span>no clear USA TODAY name or link</span></div>
-    <div class="ch-a">→</div>
-    <div class="ch"><div class="ch-i">🤖</div><b>AI reads the copy</b><span>not usatoday.com</span></div>
-    <div class="ch-a">→</div>
-    <div class="ch bad"><div class="ch-i">🏷️</div><b>Partner gets the credit</b><span>USA TODAY: 0</span></div>
-  </div>
-  <div class="fixbar reveal d2"><span class="fb-k">The fix</span><span class="fb-v">Credit + link-back terms in partner deals</span><span class="fb-t">A partnership decision, not a tech project</span></div>
+  <h2 class="headline">Biggest bottleneck: no API access.</h2>
+  <ol class="chain chain-ol reveal" aria-label="Why we tested only one AI tool">
+    <li class="ch"><div class="ch-i" aria-hidden="true">🔑</div><b>No API keys</b><span>and no AI tool accounts</span></li>
+    <li class="ch-a" aria-hidden="true">→</li>
+    <li class="ch"><div class="ch-i" aria-hidden="true">🤖</div><b>Guest ChatGPT only</b><span>logged out, like any visitor</span></li>
+    <li class="ch-a" aria-hidden="true">→</li>
+    <li class="ch bad"><div class="ch-i" aria-hidden="true">🧭</div><b>Other AI tools untested</b><span>Perplexity, Copilot, Google AI</span></li>
+  </ol>
+  <h3 class="unlock-h reveal d1">With API access, we could</h3>
+  <ul class="unlock">
+    <li class="ul-c reveal d1"><span class="ul-i" aria-hidden="true">🧪</span><div><b>Test more AI tools</b><span>Run the same stories on the tools above</span></div></li>
+    <li class="ul-c reveal d2"><span class="ul-i" aria-hidden="true">📡</span><div><b>Ask the AI through its API</b><span>Get each answer and its sources back as clean data</span></div></li>
+  </ul>
+  <div class="fixbar reveal d3"><span class="fb-k">The ask</span><span class="fb-v">API keys + accounts</span><span class="fb-t">from USA TODAY, for ChatGPT and the other AI tools</span></div>
 </section>
 
-<section class="slide" data-title="Bottleneck 2: Measurement" data-notes="Speaker: Sandy. Three limits on our measurement, each with what would help. Handover: our student team built and ran the pipeline; the project ends this month, so a USA TODAY team needs to run it monthly and keep the partner list up to date. Speed: the AI service that writes our questions caps daily use (200K tokens a day), so writing 4,000 questions takes several days; an API key from USA TODAY would cut that to hours. Coverage: we could only test guest-mode ChatGPT; Perplexity, Copilot and Google AI need accounts or API access.">
+<section class="slide" data-title="Bottleneck 2: Data collection" data-notes="Speaker: Sandy. Our pipeline mimics a real reader: it opens ChatGPT in a browser, asks the question and records the answer, the sources it cites and the pages it searched. That shows what readers actually see, but it has limits. Sources: we read the list of pages ChatGPT searched from data hidden inside the ChatGPT page. ChatGPT doesn't document this, so when it updates its site, the capture can fail without warning. [CONFIRM WITH MICHAEL: in our 2025 run with generated questions, the searched-page list was lost for 61% of answers; ask for the rate after the Nov 19 fix.] So our rates are lower bounds. Speed: about 45 seconds per article per browser, and ChatGPT often blocks guest browsers, so a run of 2,400 stories takes days. Questions: the free AI service that writes our questions allows about 1,200 to 1,500 a day. An API key fixes all three.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">What limits our measurement, and what would help.</h2>
+  <h2 class="headline">Our data collection works, but it's fragile and slow.</h2>
   <div class="nn">
     <div class="nn-head"><span></span><span>Today</span><span></span><span>What would help</span></div>
-    <div class="nn-row reveal"><div class="nn-t"><i>🔁</i>Who runs it</div><div class="nn-now">Student team, until December</div><div class="nn-a">→</div><div class="nn-next">USA TODAY team, every month</div></div>
-    <div class="nn-row reveal d1"><div class="nn-t"><i>⏳</i>Speed</div><div class="nn-now">Daily AI limit: days per run</div><div class="nn-a">→</div><div class="nn-next">API key: hours per run</div></div>
-    <div class="nn-row reveal d2"><div class="nn-t"><i>🧭</i>Coverage</div><div class="nn-now">ChatGPT only</div><div class="nn-a">→</div><div class="nn-next">+ Perplexity, Copilot, Google AI</div></div>
+    <div class="nn-row reveal"><div class="nn-t"><i>🔍</i>Sources</div><div class="nn-now">Read from ChatGPT's page; can break when it updates</div><div class="nn-a">→</div><div class="nn-next">API returns sources as data</div></div>
+    <div class="nn-row reveal d1"><div class="nn-t"><i>⏳</i>Speed</div><div class="nn-now">~45 s per story; guest browsers get blocked</div><div class="nn-a">→</div><div class="nn-next">API: hours per run, not days</div></div>
+    <div class="nn-row reveal d2"><div class="nn-t"><i>❓</i>Questions</div><div class="nn-now">Free limit: ~1,200–1,500 a day</div><div class="nn-a">→</div><div class="nn-next">Paid API key</div></div>
   </div>
+  <div class="fine reveal d3">Our rates are lower bounds: when source capture fails, a copy can be missed.</div>
 </section>
 
 <!-- ============ PART 5 · RECOMMENDATIONS (~4 min) ============ -->

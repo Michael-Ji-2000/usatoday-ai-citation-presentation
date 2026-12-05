@@ -502,6 +502,7 @@ mark{background:#FFE96B;color:var(--ink);padding:0 4px;border-radius:3px}
 .c4 h3{font-family:var(--serif);font-size:36px;margin-bottom:12px}
 .c4 p{font-size:24px;line-height:1.45;color:var(--ink2)}
 .cost4+.fine{font-size:20px;margin-top:28px}
+.nn+.fine{font-size:20px;margin-top:24px}
 
 /* bottleneck 1 */
 .bn-one{background:#FFF4F5;border:1px solid rgba(208,2,27,.3);border-top:8px solid var(--red);border-radius:14px;padding:40px 46px}
@@ -615,9 +616,18 @@ mark{background:#FFE96B;color:var(--ink);padding:0 4px;border-radius:3px}
 .ch span{font-size:23px;color:var(--ink2)}
 .ch.bad span{color:var(--red);font-weight:700}
 .ch-a{display:flex;align-items:center;justify-content:center;font-size:52px;color:var(--ink3)}
-.fixbar{position:absolute;left:88px;right:88px;bottom:64px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px;background:#E8F6EE;border-left:8px solid var(--green);border-radius:0 14px 14px 0;padding:26px 32px}
+.chain-ol{list-style:none;padding:0;margin-bottom:0}
+.chain-ol .ch{padding:26px 22px}
+.chain-ol .ch-i{font-size:54px}
+.unlock-h{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:36px 0 14px}
+.unlock{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ul-c{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-left:8px solid var(--green);border-radius:0 14px 14px 0;padding:22px 26px}
+.ul-i{font-size:44px;line-height:1}
+.ul-c b{display:block;font-family:var(--serif);font-size:30px;line-height:1.2;margin-bottom:4px}
+.ul-c span:not(.ul-i){font-size:22px;color:var(--ink2);line-height:1.35}
+.fixbar{position:absolute;left:88px;right:88px;bottom:64px;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:30px;background:#E8F6EE;border-left:8px solid var(--green);border-radius:0 14px 14px 0;padding:26px 32px}
 .fb-k{font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.fb-v{font-family:var(--serif);font-size:34px;font-weight:700}
+.fb-v{font-family:var(--serif);font-size:34px;font-weight:700;white-space:nowrap}
 .fb-t{font-size:20px;color:var(--ink2)}
 .nn{display:grid;gap:16px}
 .nn-head,.nn-row{display:grid;grid-template-columns:280px 1fr 70px 1fr;align-items:center;gap:0}
