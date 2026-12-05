@@ -492,34 +492,37 @@
 
 <!-- ============ PART 4 · SANDY (~2 min) ============ -->
 
-<section class="slide" data-title="Bottleneck 1: Access" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 21 and 22). Our biggest bottleneck is access. We have no API keys and no accounts for AI tools, so we could only test ChatGPT in guest mode, the logged-out version anyone can use. The code to test Perplexity and logged-in ChatGPT is already built, but it needs accounts. Copilot and Google AI need accounts or API access too. With API keys from USA TODAY we could test those tools, and also ask the AI directly through its API for the news and its sources, which is faster and returns the sources as clean data. One trade-off: API answers may not match what a reader sees on chatgpt.com, so the next team should run the same stories both ways and compare.">
+<section class="slide" data-title="Bottleneck 1: Access" data-notes="Speaker: Sandy (roadblocks, about 2 minutes for slides 21 and 22). Our biggest bottleneck is access. We had no API keys and no ChatGPT accounts, so we could only test ChatGPT in guest mode, the logged-out version. That matters because most ChatGPT users are logged in. OpenAI reports about 900 million weekly users, and that count covers only logged-in users; OpenAI's own research calls logged-out users a minority. Logged-in users have chat history and memory, which can change the answer. So we tested the minority view. If asked whether that changes our findings: probably not much. One industry study (AdLift, a marketing firm) found logged-in and logged-out ChatGPT answers named the same brands about 90% of the time; the main difference was that logged-out answers were shorter. No one has tested this for news credit, which is why it's worth doing. The code for logged-in ChatGPT and Perplexity is already built; it needs accounts. With API keys we could also ask the AI directly through its API and get each answer and its sources back as clean data. Trade-off: API answers may not match what a reader sees on chatgpt.com, so the next team should run the same stories both ways and compare.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">Biggest bottleneck: no API access.</h2>
-  <ol class="chain chain-ol reveal" aria-label="Why we tested only one AI tool">
-    <li class="ch"><div class="ch-i" aria-hidden="true">🔑</div><b>No API keys</b><span>and no AI tool accounts</span></li>
+  <h2 class="headline">Biggest bottleneck: no API access or accounts.</h2>
+  <ol class="chain chain-ol reveal" aria-label="Why most users went untested">
+    <li class="ch"><div class="ch-i" aria-hidden="true">🔑</div><b>No keys or accounts</b><span>free, logged-out access only</span></li>
     <li class="ch-a" aria-hidden="true">→</li>
-    <li class="ch"><div class="ch-i" aria-hidden="true">🤖</div><b>Guest ChatGPT only</b><span>logged out, like any visitor</span></li>
+    <li class="ch"><div class="ch-i" aria-hidden="true">🤖</div><b>Guest ChatGPT only</b><span>no history, no memory</span></li>
     <li class="ch-a" aria-hidden="true">→</li>
-    <li class="ch bad"><div class="ch-i" aria-hidden="true">🧭</div><b>Other AI tools untested</b><span>Perplexity, Copilot, Google AI</span></li>
+    <li class="ch bad"><div class="ch-i" aria-hidden="true">👥</div><b>Most users untested</b><span>logged-in ChatGPT, other AI tools</span></li>
   </ol>
-  <h3 class="unlock-h reveal d1">With API access, we could</h3>
-  <ul class="unlock">
-    <li class="ul-c reveal d1"><span class="ul-i" aria-hidden="true">🧪</span><div><b>Test more AI tools</b><span>Run the same stories on the tools above</span></div></li>
-    <li class="ul-c reveal d2"><span class="ul-i" aria-hidden="true">📡</span><div><b>Ask the AI through its API</b><span>Get each answer and its sources back as clean data</span></div></li>
+  <div class="statline reveal d1"><span class="sl-n">900M</span><span class="sl-t">weekly ChatGPT users are logged in. Logged-out users are <b>a minority</b>.</span><span class="sl-s">TechCrunch, Feb 2026 · OpenAI, 2025</span></div>
+  <h3 class="unlock-h reveal d2">With access, we could</h3>
+  <ul class="unlock three">
+    <li class="ul-c reveal d2"><span class="ul-i" aria-hidden="true">👥</span><div><b>Test logged-in users</b><span>With history, like most readers</span></div></li>
+    <li class="ul-c reveal d2"><span class="ul-i" aria-hidden="true">🧭</span><div><b>Test more AI tools</b><span>Perplexity, Copilot, Google AI</span></div></li>
+    <li class="ul-c reveal d3"><span class="ul-i" aria-hidden="true">📡</span><div><b>Ask through the API</b><span>Answers + sources as clean data</span></div></li>
   </ul>
   <div class="fixbar reveal d3"><span class="fb-k">The ask</span><span class="fb-v">API keys + accounts</span><span class="fb-t">from USA TODAY, for ChatGPT and the other AI tools</span></div>
 </section>
 
-<section class="slide" data-title="Bottleneck 2: Data collection" data-notes="Speaker: Sandy. Our pipeline mimics a real reader: it opens ChatGPT in a browser, asks the question and records the answer, the sources it cites and the pages it searched. That shows what readers actually see, but it has limits. Sources: we read the list of pages ChatGPT searched from data hidden inside the ChatGPT page. ChatGPT doesn't document this, so when it updates its site, the capture can fail without warning. [CONFIRM WITH MICHAEL: in our 2025 run with generated questions, the searched-page list was lost for 61% of answers; ask for the rate after the Nov 19 fix.] So our rates are lower bounds. Speed: about 45 seconds per article per browser, and ChatGPT often blocks guest browsers, so a run of 2,400 stories takes days. Questions: the free AI service that writes our questions allows about 1,200 to 1,500 a day. An API key fixes all three.">
+<section class="slide" data-title="Bottleneck 2: Data collection" data-notes="Speaker: Sandy. First, where we look from. The most direct way to see which stories AI reads would be USA TODAY's own server logs: which AI bots visit which pages. We asked early on, but the team didn't have the resources to pull them. So we measured from the reader's side: what the AI actually shows a user. That turned out to matter, because logs only see visits to usatoday.com, and USA TODAY already blocks AI crawlers. The credit leaks through copies on Yahoo and AOL, and those visits never reach USA TODAY's servers. Logs and our method answer different questions, so they work best together. Next, our pipeline mimics a real reader: it opens ChatGPT in a browser, asks the question and records the answer, the sources it cites and the pages it searched. That shows what readers actually see, but it has limits. Sources: we read the list of pages ChatGPT searched from data hidden inside the ChatGPT page. ChatGPT doesn't document this, so when it updates its site, the capture can fail without warning. [CONFIRM WITH MICHAEL: in our 2025 run with generated questions, the searched-page list was lost for 61% of answers; ask for the rate after the Nov 19 fix.] So our rates are lower bounds. Speed: about 45 seconds per article per browser, and ChatGPT often blocks guest browsers, so a run of 2,400 stories takes days. Questions: the free AI service that writes our questions allows about 1,200 to 1,500 a day. An API key fixes the last three.">
   <div class="kicker-s">Bottlenecks</div>
-  <h2 class="headline">Our data collection works, but it's fragile and slow.</h2>
+  <h2 class="headline">What limits our data, and what would help.</h2>
   <div class="nn">
     <div class="nn-head"><span></span><span>Today</span><span></span><span>What would help</span></div>
-    <div class="nn-row reveal"><div class="nn-t"><i>🔍</i>Sources</div><div class="nn-now">Read from ChatGPT's page; can break when it updates</div><div class="nn-a">→</div><div class="nn-next">API returns sources as data</div></div>
-    <div class="nn-row reveal d1"><div class="nn-t"><i>⏳</i>Speed</div><div class="nn-now">~45 s per story; guest browsers get blocked</div><div class="nn-a">→</div><div class="nn-next">API: hours per run, not days</div></div>
-    <div class="nn-row reveal d2"><div class="nn-t"><i>❓</i>Questions</div><div class="nn-now">Free limit: ~1,200–1,500 a day</div><div class="nn-a">→</div><div class="nn-next">Paid API key</div></div>
+    <div class="nn-row reveal"><div class="nn-t"><i aria-hidden="true">👁️</i>View</div><div class="nn-now">Reader's side only; no server logs</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">+ USA TODAY's bot-visit logs</div></div>
+    <div class="nn-row reveal d1"><div class="nn-t"><i aria-hidden="true">🔍</i>Sources</div><div class="nn-now">Read from ChatGPT's page; can break when it updates</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">API returns sources as data</div></div>
+    <div class="nn-row reveal d2"><div class="nn-t"><i aria-hidden="true">⏳</i>Speed</div><div class="nn-now">~45 s per story; guest browsers get blocked</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">API: hours per run, not days</div></div>
+    <div class="nn-row reveal d3"><div class="nn-t"><i aria-hidden="true">❓</i>Questions</div><div class="nn-now">Free limit: ~1,200–1,500 a day</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">Paid API key</div></div>
   </div>
-  <div class="fine reveal d3">Our rates are lower bounds: when source capture fails, a copy can be missed.</div>
+  <div class="fine reveal d4">Our rates are lower bounds: when source capture fails, a copy can be missed.</div>
 </section>
 
 <!-- ============ PART 5 · RECOMMENDATIONS (~4 min) ============ -->
@@ -570,42 +573,30 @@
 
 <!-- ============ NEXT SEMESTER · SANDY (~3 min) ============ -->
 
-<section class="slide center-slide" data-title="If we had another semester" data-notes="Speaker: Sandy (about 3 minutes for slides 27 to 30). This section is for USA TODAY and for the next student team. Two directions: make the measurement stronger, and learn how AI changes readers so USA TODAY can set its strategy.">
+<section class="slide center-slide" data-title="If we had another semester" data-notes="Speaker: Sandy (about 3 minutes for slides 27 to 29). This section is for USA TODAY and for the next student team. Two parts: how to make the measurement stronger, and where the next team should start.">
   <div class="kicker-s">Looking ahead</div>
   <div class="big-q reveal">If we had another semester</div>
   <div class="two-dir reveal d2">
-    <div class="dir"><div class="dir-n">1</div><div class="dir-i">🔬</div><b>Measure it better</b></div>
-    <div class="dir g"><div class="dir-n">2</div><div class="dir-i">🧭</div><b>Readers and strategy</b></div>
+    <div class="dir"><div class="dir-n">1</div><div class="dir-i" aria-hidden="true">🔬</div><b>Measure it better</b></div>
+    <div class="dir g"><div class="dir-n">2</div><div class="dir-i" aria-hidden="true">🧰</div><b>Where the next team starts</b></div>
   </div>
 </section>
 
-<section class="slide" data-title="Next: measure it better" data-notes="Speaker: Sandy. Four upgrades to the measurement. Source: today we check for a copy of our story; next, compare each answer with every page ChatGPT read and credit the closest match (the next step in Charlie's report). AI tools: today guest-mode ChatGPT; next, logged-in users, repeated questions, Perplexity, Copilot and Google AI. Questions: today based on the headline; next, add the year and keywords, since 21% of answers about 2025 stories drifted to 2026 events. Scope: today USA TODAY only; next, compare with other publishers to see if this is industry-wide.">
+<section class="slide" data-title="Next: measure it better" data-notes="Speaker: Sandy. Four upgrades to the measurement. Source: today we check for a copy of our story; next, compare each answer with every page ChatGPT read and credit the closest match (the next step in Charlie's report). AI tools: today guest-mode ChatGPT; next, logged-in users, repeated questions, Perplexity, Copilot and Google AI. Questions: today an AI writes one question per story from the headline, keywords and publish month, but it names the year only when the question is about a specific event or game, so 21% of answers about 2025 stories drifted to 2026 events. Next, always name the year, and ask each story a few different ways, including vaguer questions closer to how real readers ask. Scope: today USA TODAY only; next, compare with other publishers to see if this is industry-wide.">
   <div class="kicker-s">If we had another semester</div>
   <h2 class="headline">Direction 1: measure it better.</h2>
   <div class="nn">
     <div class="nn-head"><span></span><span>This semester</span><span></span><span>Next semester</span></div>
-    <div class="nn-row reveal"><div class="nn-t"><i>🎯</i>Source</div><div class="nn-now">Was a copy read?</div><div class="nn-a">→</div><div class="nn-next">Which page was the real source?</div></div>
-    <div class="nn-row reveal d1"><div class="nn-t"><i>🤖</i>AI tools</div><div class="nn-now">ChatGPT, guest mode</div><div class="nn-a">→</div><div class="nn-next">+ logged-in, Perplexity, Copilot, Google AI</div></div>
-    <div class="nn-row reveal d2"><div class="nn-t"><i>❓</i>Questions</div><div class="nn-now">From the headline</div><div class="nn-a">→</div><div class="nn-next">+ year and keywords</div></div>
-    <div class="nn-row reveal d3"><div class="nn-t"><i>📊</i>Scope</div><div class="nn-now">USA TODAY only</div><div class="nn-a">→</div><div class="nn-next">+ other publishers</div></div>
-  </div>
-</section>
-
-<section class="slide" data-title="Next: readers and strategy" data-notes="Speaker: Sandy. Four studies, each tied to a business decision. (1) Do readers notice the source? A survey or panel of USA TODAY readers; Reuters Institute 2026 found 42% of chatbot news users say they often click through. Informs audience strategy. (2) Is AI credit worth money? Track visits from ChatGPT, Perplexity and Copilot in USA TODAY's own analytics and see if they bring sign-ups. Puts a value on credit. (3) Do licensing deals deliver credit? Compare licensed tools (Perplexity, Microsoft, Meta) with ChatGPT. Guides future AI deals. (4) Are AI answers accurate? The Tow Center found AI search tools cited news wrongly in over 60% of tests (Mar 2025); check whether answers built from copies get our facts right. Protects the brand.">
-  <div class="kicker-s">If we had another semester</div>
-  <h2 class="headline">Direction 2: what AI means for readers and strategy.</h2>
-  <div class="qd">
-    <div class="qd-head"><span>Study question</span><span></span><span>Decision it informs</span></div>
-    <div class="qd-row reveal"><div class="qd-q"><i>👀</i>Do readers notice the source?</div><div class="qd-a">→</div><div class="qd-d">Audience strategy</div></div>
-    <div class="qd-row reveal d1"><div class="qd-q"><i>💵</i>Is AI credit worth money?</div><div class="qd-a">→</div><div class="qd-d">Value of AI credit</div></div>
-    <div class="qd-row reveal d2"><div class="qd-q"><i>🤝</i>Do licensing deals bring credit?</div><div class="qd-a">→</div><div class="qd-d">Future AI deals</div></div>
-    <div class="qd-row reveal d3"><div class="qd-q"><i>✅</i>Are AI answers accurate?</div><div class="qd-a">→</div><div class="qd-d">Brand protection</div></div>
+    <div class="nn-row reveal"><div class="nn-t"><i aria-hidden="true">🎯</i>Source</div><div class="nn-now">Was a copy read?</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">Which page was the real source?</div></div>
+    <div class="nn-row reveal d1"><div class="nn-t"><i aria-hidden="true">🤖</i>AI tools</div><div class="nn-now">ChatGPT, guest mode</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">+ logged-in, Perplexity, Copilot, Google AI</div></div>
+    <div class="nn-row reveal d2"><div class="nn-t"><i aria-hidden="true">❓</i>Questions</div><div class="nn-now">One question; year often left out</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">Year every time; varied wording</div></div>
+    <div class="nn-row reveal d3"><div class="nn-t"><i aria-hidden="true">📊</i>Scope</div><div class="nn-now">USA TODAY only</div><div class="nn-a" aria-hidden="true">→</div><div class="nn-next">+ other publishers</div></div>
   </div>
 </section>
 
 <section class="slide" data-title="Starter kit for the next team" data-notes="Speaker: Sandy. For the next student team. What's ready on day one, three good first tasks, and what to ask USA TODAY for early. Everything is in the GitHub repository with documentation.">
   <div class="kicker-s">If we had another semester</div>
-  <h2 class="headline">For the next team: where to start.</h2>
+  <h2 class="headline">Direction 2: where the next team starts.</h2>
   <div class="kit">
     <div class="kc reveal"><div class="kc-h">Ready on day one</div><ul class="ticks"><li>The full pipeline and instructions on GitHub</li><li>A sample of about 4,000 stories, with results</li><li>Scoring for copies and exact words</li></ul></div>
     <div class="kc reveal d1"><div class="kc-h">Good first tasks</div><ul class="ticks"><li>Add the year to every question</li><li>Re-run the same stories to see what changed</li><li>Build “find the true source” scoring</li></ul></div>
@@ -668,7 +659,7 @@
     <li>OpenAI, “The Washington Post partners with OpenAI on search content,” Apr 22, 2025. <a href="https://openai.com/global-affairs/the-washington-post-partners-with-openai" target="_blank">openai.com</a></li>
     <li>robots.txt files of washingtonpost.com, cbsnews.com and foxnews.com, accessed Dec 5, 2026.</li>
     <li>USA TODAY Co. AI licensing announcements: Perplexity (Jul 30, 2025), Microsoft (Oct 30, 2025), Meta (Dec 5, 2025).</li>
-    <li>Reuters Institute, <i>Digital News Report 2026</i>: 42% of AI chatbot news users say they always or often click through to sources.</li>
+    <li>A. Chatterji et al., “How People Use ChatGPT,” OpenAI and NBER working paper, Sep 2025 (logged-out users excluded as a minority share). <a href="https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf" target="_blank">openai.com</a></li>
   </ol>
   <div class="fine">The cost per run and the suggested owners are the team's own estimates.</div>
 </section>
