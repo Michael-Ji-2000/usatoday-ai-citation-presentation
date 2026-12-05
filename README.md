@@ -24,11 +24,11 @@ Link to a slide directly with `#<number>`, e.g. `index.html#8`. Add `?static` to
 
 A PDF export of every slide is in `Who-Gets-the-Credit.pdf`. To make a fresh one, open `index.html?static` in Chrome and print to PDF (landscape, no margins, background graphics on).
 
-## Storyline (30 slides + 2 appendix, about 30 minutes)
+## Storyline (32 slides + 2 appendix, about 30 minutes)
 
 1. **The reader (Jun, ~5 min):** meet Linda; more readers stop at the AI answer; our question; the answer in 30 seconds.
 2. **How we tested (Michael, ~6 min):** the 5-step "mystery shopper" pipeline; what counts as "used"; what "our exact words" means and why; the concern about common phrases and how we handle it.
-3. **What we found (Charlie and Yuxian, ~10 min):** five findings, each with "what it means" and "what to do"; out of every 100 answers; what this costs USA TODAY.
+3. **What we found (Charlie and Yuxian, ~10 min):** seven findings (the lock works; Yahoo and AOL get the credit; copies doubled; Yahoo to AOL by month; an unknown copy site; our exact words; who else gets cited), each with "what it means" and "what to do"; out of every 100 answers; what this costs USA TODAY.
 4. **Bottlenecks (Sandy, ~2 min):** the business bottleneck, then the measurement limits and their fixes.
 5. **Recommendations (~4 min):** impact/effort overview, three recommendations per slide, shown as short Why / Do cards, a 6-month plan.
 6. **If we had another semester (Sandy, ~3 min):** two directions (stronger measurement; readers and strategy) and a starter kit for the next team.

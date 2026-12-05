@@ -699,3 +699,62 @@ mark{background:#FFE96B;color:var(--ink);padding:0 4px;border-radius:3px}
 .title-slide.active .cv-stat{animation:cvPop .6s cubic-bezier(.2,.8,.2,1) var(--d) both,cvGlow 2.4s ease-in-out 5s infinite}
 .cv .kicker{white-space:nowrap}
 .cv .display{margin-bottom:40px}
+
+/* ===== data section, synced with the team's data slides ===== */
+/* finding 1: stat cards with an 'of N' */
+.f0 .stat .num small{font-family:var(--sans);font-size:28px;font-weight:500;color:var(--ink3);margin-left:14px;letter-spacing:0}
+.f0 .stat:nth-child(3) .num{font-size:76px}
+.f0-note{font-size:20px;margin-top:22px}
+/* finding 2: 11-row bar chart and small stat rows */
+.hbars.tight{gap:9px}
+.hbars.tight .hb{grid-template-columns:265px 1fr 56px;font-size:19px}
+.hbars.tight .hb-b{height:24px}
+.hbars.tight .hb.us .hb-v{font-size:20px}
+.f1 .chart-card{padding:24px 30px}
+.f1 .chart-title{margin-bottom:16px}
+.f1 .legend{margin-top:16px}
+.kstats{display:grid;gap:14px}
+.ks{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px}
+.ks-n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.ks-l{font-size:20px;line-height:1.35;color:var(--ink2)}.ks-l b{color:var(--ink)}
+/* finding 4: monthly line chart */
+.mchart-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 30px 16px}
+.mchart-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:6px}
+.mchart-head .chart-title{margin-bottom:0}
+.mlegend{display:flex;gap:20px;font-size:15px;color:var(--ink2);white-space:nowrap}
+.ml{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:7px;vertical-align:4px}
+.ml.aol{background:#009BFF}.ml.yo{background:#6A3D9A}.ml.ys{background:#D0021B;height:3px}
+.ml.oth{height:0;border-top:2px dashed #9AA1AB}
+.mchart{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+.mchart .pband.pb1{fill:rgba(106,61,154,.07)}.mchart .pband.pb2{fill:rgba(208,2,27,.045)}.mchart .pband.pb3{fill:rgba(0,155,255,.08)}
+.mchart .pb-t{font-size:18px;font-weight:700;fill:var(--ink)}
+.mchart .pb-s{font-size:15px;fill:var(--ink3)}
+.mchart .pchange{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:5 5}
+.mchart .grid{stroke:#E6E9ED;stroke-width:1}
+.mchart .base{stroke:#C4CAD2;stroke-width:1.5}
+.mchart .ytk{font-size:15px;fill:var(--ink3);text-anchor:end}
+.mchart .xtk{font-size:15px;fill:var(--ink3);text-anchor:middle}
+.mchart .ln{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mchart .pts circle{stroke:#fff;stroke-width:2}
+.mchart .call{font-size:16px;font-weight:700;fill:var(--ink)}
+.mchart .endl{font-size:17px;fill:var(--ink2)}.mchart .endl.strong{font-weight:700;fill:var(--ink)}
+.mchart .hit{fill:transparent;cursor:default}
+.slide.active .mchart .ln:not(.dashed){stroke-dasharray:1;animation:mDraw 1.6s cubic-bezier(.4,.1,.2,1) .35s both}
+.slide.active .mchart .ln.dashed,.slide.active .mchart .pts,.slide.active .mchart .call,.slide.active .mchart .endl{animation:mFade .5s ease 1.7s both}
+@keyframes mDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+/* finding 6: three-row comparison */
+.big-compare.three{gap:24px}
+.big-compare.three .bc-num{font-size:82px}
+.big-compare.three .bc-l{font-size:22px;margin-top:8px}
+.bc.mid .bc-num{color:#4FB4F0}.bc.mid .bc-bar i{background:#80CDFF}
+.big-compare.three .fine{margin-top:2px;font-size:17px}
+
+/* competitor slide */
+.cmp-head{display:grid;grid-template-columns:1fr 70px;align-items:end;margin-bottom:14px}
+.cmp-head .chart-title{margin-bottom:0}
+.cmp-f{font-size:15px;color:var(--ink3);text-align:right;font-weight:600}
+.hbars.cmp .hb{grid-template-columns:230px 1fr 48px 70px}
+.hbars.cmp .hb-f{font-size:17px;color:var(--ink3);text-align:right;font-variant-numeric:tabular-nums}
+.fc .fine{font-size:15px;margin-top:10px}
+.lg.us{background:var(--red)}
