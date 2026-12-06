@@ -9,6 +9,30 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></symbol>
+  <symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-replace" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.7-2.7L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-userx" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+</svg>
 <div id="viewport">
 <main id="deck">
 
@@ -124,56 +148,194 @@
   <ol class="sec-nav reveal d2"><li class=""><span>01</span>Project background</li><li class="on"><span>02</span>Methodology</li><li class=""><span>03</span>Data and findings</li><li class=""><span>04</span>Limitations</li><li class=""><span>05</span>Recommendations</li><li class=""><span>06</span>Next steps</li></ol>
 </section>
 
-<section class="slide" data-title="How we tested" data-notes="Speaker: Michael \(Part 2, about 6 minutes for slides 7 to 11). We sent an automated reader into ChatGPT about 4,000 times and checked every source it used. Technical details if asked: 3,992 stories (1,992 from 2025, 2,000 from Jan to Oct 2026); questions written by a free AI service; ChatGPT guest mode with web search; up to 25 browsers in parallel; 43,576 search results collected; answers collected Nov 23 and 24, 2026. If asked: 8 of 3,988 questions do mention USA TODAY, because the headline itself was about a USA TODAY list or poll.">
-  <div class="kicker-s">How we tested</div>
-  <h2 class="headline">We asked ChatGPT about 4,000 USA TODAY stories and recorded every source.</h2>
-  <div class="steps-big">
-    <div class="sb reveal"><div class="sb-n">1</div><div class="sb-i">📰</div><div class="sb-t">Pick stories</div><div class="sb-d">About 4,000 real USA TODAY stories from 2025 and 2026</div></div>
-    <div class="sb reveal d1"><div class="sb-n">2</div><div class="sb-i">🙋</div><div class="sb-t">Ask a question</div><div class="sb-d">One everyday question per story. We never say “USA TODAY”</div></div>
-    <div class="sb reveal d2"><div class="sb-n">3</div><div class="sb-i">🤖</div><div class="sb-t">Get answers</div><div class="sb-d">Automated browsers ask ChatGPT, 25 at a time</div></div>
-    <div class="sb reveal d3"><div class="sb-n">4</div><div class="sb-i">🧾</div><div class="sb-t">Save every source</div><div class="sb-d">43,576 web pages ChatGPT looked at</div></div>
-    <div class="sb reveal d4"><div class="sb-n">5</div><div class="sb-i">🔍</div><div class="sb-t">Check: is it ours?</div><div class="sb-d">Did it read a copy? Did it use our exact words?</div></div>
-  </div>
-  <div class="sowhat reveal d4"><div class="sw-k">Handover</div><div class="sw-v">The pipeline runs end to end from one command. After handover, <b>USA TODAY</b> can run it on a schedule.</div></div>
-</section>
-
-<section class="slide" data-title="What counts as 'used'" data-notes="Speaker: Michael. We only count a story as used when we have evidence. Two kinds of evidence: (1) a copy of our story is one of the pages ChatGPT read; (2) the answer repeats our exact words. We dropped the AI 'sounds similar' score: every question was about our story, so every answer sounds similar. 46% of answers with no copy in the sources still scored 0.8 or higher, so the score can't tell use from coincidence.">
-  <div class="kicker-s">How we tested</div>
-  <h2 class="headline">A story counts as “used” only with direct evidence.</h2>
-  <div class="evidence">
-    <div class="ev reveal"><div class="ev-tag good">✓ We use this</div><h3>A copy in its sources</h3><p>One of the pages ChatGPT read is our story, reposted on another site.</p></div>
-    <div class="ev reveal d1"><div class="ev-tag good">✓ We use this</div><h3>Our exact words</h3><p>The answer repeats whole phrases from our article, word for word.</p></div>
-    <div class="ev reveal d2 dim"><div class="ev-tag bad">✗ We dropped this</div><h3>“Sounds similar”</h3><p>Every answer is about our story, so every answer scores high.</p></div>
-  </div>
-</section>
-
-<section class="slide" data-title="What 'our exact words' means" data-notes="Speaker: Michael. Explain with the example. We cut our article into every run of five words in a row, and do the same for ChatGPT's answer. If they share 4 or more of these five-word runs, we say the answer reused our words. In practice that is about one 8-word phrase copied word for word, or several shorter ones. Why we chose it: (1) it rarely happens by chance: scored against a different story on the same topic, only 0.5% of answers pass; (2) the 'sounds similar' score failed; (3) anyone can check it by eye. The example is illustrative.">
-  <div class="kicker-s">How we tested</div>
-  <h2 class="headline">“Our exact words” = the same phrase, word for word.</h2>
-  <div class="example reveal">
-    <div class="ex-row"><div class="ex-k">Our article</div><div class="ex-t">“Social Security <mark>benefits will increase by 2.8% starting in January</mark>, the agency said Thursday.”</div></div>
-    <div class="ex-row"><div class="ex-k">ChatGPT</div><div class="ex-t">“Yes. <mark>Benefits will increase by 2.8% starting in January</mark>, so most retirees will see a bigger check.”</div></div>
-    <div class="ex-note">Same 8 words in a row = 4 overlapping five-word phrases. <b>Threshold: 4 shared phrases.</b> <span class="muted">(Illustrative example)</span></div>
-  </div>
-  <div class="why3 reveal d2">
-    <div><div class="w-n">1</div><b>Rarely happens by chance</b>Against a different story on the same topic, only <strong>0.5%</strong> of answers pass.</div>
-    <div><div class="w-n">2</div><b>Better than “sounds similar”</b>That score said almost everything matched.</div>
-    <div><div class="w-n">3</div><b>Easy to check</b>Anyone can see the matching words side by side.</div>
+<section class="slide pp-old" data-steps="6" data-title="Where we started" data-notes="Speaker: Michael (Part 2, about 8 minutes for slides 8 to 15). This part is about the pipeline only: the tool that asks ChatGPT and checks the answers. Start with the first version. Walk the five boxes in one sentence: a list of stories, one question per story, one worker asks ChatGPT, we save the answer and its sources, then a script analyzes them. Then press → five times, one problem each. (1) Every story got the same template question, 'What can you tell me about' plus the headline. Real readers don't ask like that. (2) One worker, meaning one browser window asking ChatGPT, asked every story, one at a time. Every story waited its turn, so big lists took a long time. (3) If a story failed, the code printed the error and moved on. The story stayed blank, with nothing marking it as failed, until someone found it and reran it by hand. Results were only saved at the end, so a crash lost the whole run. (4) The analysis was a separate script someone had to run by hand after each scrape, so the flow stopped after saving the answers. (5) The rules that decided what counts were loose: a link to the usatoday.com homepage counted as citing our story, and a page counted as a copy if its title matched our headline; nobody opened the page. Press → once more to show all five together. Only describe the old version here; the fixes come next. You can also click a box to jump to its problem.">
+  <div class="kicker-s">The pipeline</div>
+  <h2 class="headline">Where we started.</h2>
+  <div class="pipe">
+    <div class="pk-track"><i class="pk"></i><i class="pk-wait"></i></div>
+    <div class="prow">
+      <button class="pn" data-go="6"><svg class="ic"><use href="#i-doc"/></svg><b>Stories</b><span>a list of articles</span></button>
+      <div class="pc"></div>
+      <button class="pn n-q" data-go="1"><svg class="ic"><use href="#i-ask"/></svg><b>Question</b><span>one per story</span>
+        <em class="pn-chip tmpl">“What can you tell me about: …”</em></button>
+      <div class="pc"></div>
+      <button class="pn n-ask" data-go="2"><svg class="ic"><use href="#i-browser"/></svg><b>Ask ChatGPT</b><span>with one worker</span>
+        <em class="pn-chip acct">1 worker</em></button>
+      <div class="pc pc3"><span class="pc-x"><svg class="ic"><use href="#i-x"/></svg></span></div>
+      <button class="pn n-save" data-go="3"><svg class="ic"><use href="#i-db"/></svg><b>Save answer</b><span>answer and sources</span></button>
+      <div class="pc pc4"></div>
+      <button class="pn n-an" data-go="5"><svg class="ic"><use href="#i-chart"/></svg><b>Analyze</b><span>a separate script</span></button>
+      <div class="pc pc5"></div>
+      <div class="pn pn-out"><svg class="ic"><use href="#i-filecheck"/></svg><b>Results</b></div>
+    </div>
+    <div class="parr bad a1"></div><div class="pcard bad p1"><i>1</i><b>Same template for every story</b><span>“What can you tell me about: &lt;headline&gt;” is not how a real reader asks.</span></div>
+    <div class="parr bad a2"></div><div class="pcard bad p2"><i>2</i><b>One worker, one story at a time</b><span>Every story waits its turn, so big lists take a long time.</span></div>
+    <div class="parr bad a3"></div><div class="pcard bad p3"><i>3</i><b>If a story fails, it’s skipped</b><span>It stays blank until someone reruns it by hand. A crash loses the whole run.</span></div>
+    <div class="parr bad a4"></div><div class="pcard bad p4"><i>4</i><b>A separate, manual step</b><span>Someone had to run it by hand after every scrape. Easy to skip.</span></div>
+    <div class="parr bad a5"></div><div class="pcard bad p5"><i>5</i><b>Loose rules for what counts</b><span>A homepage link counted as our story. Copies were judged by title alone.</span></div>
   </div>
 </section>
 
-<section class="slide" data-title="The concern with exact words" data-notes="Speaker: Michael. Address the obvious objection before the client raises it. Some phrases are shared by everyone: names, official titles, numbers, quotes from a press release or a court ruling. We read 14 of the 269 answers that matched our words without a copy in the sources: most of the shared phrases were names and facts from common public sources. So we never treat exact words alone as proof. Our strongest evidence is exact words plus a copy in the sources. Next step: compare the answer against every page ChatGPT read and credit the best match, and skip common phrases like names and titles.">
-  <div class="kicker-s">How we tested</div>
-  <h2 class="headline">Common phrases can match by chance. How we control for it.</h2>
-  <div class="concern">
-    <div class="cc-col reveal"><div class="cc-h warn-h">The concern</div>
-      <p>Names, official titles and quotes from a <b>press release</b> or <b>court ruling</b> appear in many stories, not just ours.</p>
-      <div class="cc-ex">e.g. “the Social Security Administration said”</div></div>
-    <div class="cc-col reveal d1"><div class="cc-h ok-h">What we did</div>
-      <ul class="ticks"><li>Require <b>4 or more</b> shared phrases, not just one</li><li>Test against a <b>different story</b> (only 0.5% pass)</li><li><b>Read examples by hand.</b> Matches with no copy were mostly shared public facts</li><li>Trust it most when ChatGPT <b>also read a copy</b></li></ul></div>
-    <div class="cc-col reveal d2"><div class="cc-h next-h">What's next</div>
-      <ul class="ticks"><li>Compare the answer with <b>every page</b> ChatGPT read, and credit the closest match</li><li><b>Ignore</b> names, titles and common quotes</li></ul></div>
+<section class="slide sol sol1" data-steps="2" data-title="Solution 1: Questions" data-notes="Speaker: Michael. Problem 1 was the same template question for every story. Press → : the template is crossed out and the new question appears. An AI writes one question per story from the headline, the topic tags and the month it ran, the way someone who hasn't read the story would ask. It must name who and what it is about, so it makes sense on its own. Press → for the two rules. The question rules live in a plain text file, so they can change without touching code. All questions are written before any asking starts. The example is made up for illustration.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span class="on">Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span>Analyze</span>
+    <div class="mp-prob"><b>Problem 1</b>Same template for every story</div></div>
+  <div class="sol-k">Solution 1</div>
+  <h2 class="headline">A tailored, human-style question for every story.</h2>
+  <div class="q-wrap">
+    <div class="qcomp">
+      <div class="qc-row"><div class="qc-k">Headline</div><div class="qc-t">City council approves new downtown bike lanes</div></div>
+      <div class="qc-row"><div class="qc-k">Tags</div><div class="qc-t tags"><span>Springfield</span><span>transportation</span><span>city council</span></div></div>
+      <div class="qc-row old"><div class="qc-k">Before</div><div class="qc-t"><s>What can you tell me about: City council approves new downtown bike lanes</s></div></div>
+      <div class="qc-row new"><div class="qc-k">Now</div><div class="qc-t"><mark>When</mark> will the new <mark>downtown bike lanes</mark> in <mark>Springfield</mark> <mark>open</mark>?</div></div>
+      <div class="qc-note">Illustrative example</div>
+    </div>
+    <div class="sol-list">
+      <div class="sl"><svg class="ic"><use href="#i-user"/></svg><div><b>Reads like a reader</b><span>Sees only the headline, tags and month. Asks for a detail, a reason or what happens next. Under 20 words.</span></div></div>
+      <div class="sl"><svg class="ic"><use href="#i-target"/></svg><div><b>Stands on its own</b><span>Names the people, teams, places or things it is about.</span></div></div>
+    </div>
   </div>
+</section>
+
+<section class="slide sol sol2" data-steps="2" data-title="Solution 2: Many workers" data-notes="Speaker: Michael. Problem 2 was one worker asking every story, one at a time. On screen, one worker works slowly, like before. Press → : many workers work at once, each taking the next story from one shared queue, so every story is asked exactly once. Press → for what this means for USA TODAY. (1) Speed: the first version waited about two and a half minutes per story, so 100 stories took about 4 hours. Now one PC keeps about 20 to 25 workers running at once: two real runs of 2,400 stories each took 2.3 and 3.4 hours from start to finish, retries included, about 7 minutes per 100 stories. That's roughly 35 times faster. (2) Cost: no ChatGPT accounts or subscriptions to buy; one ordinary PC (32 GB of memory) is enough, and a second computer can share the work if needed. (3) Independence: every question is asked logged out, in a fresh chat, so an earlier question or answer can't influence the next one. The logged-in mode is still in the code if it's needed later.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span class="on">Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span>Analyze</span>
+    <div class="mp-prob"><b>Problem 2</b>One worker, one story at a time</div></div>
+  <div class="sol-k">Solution 2</div>
+  <h2 class="headline">Parallel workflow + guest mode.</h2>
+  <div class="qviz">
+    <div class="qv-queue"><div class="qv-stack"><i></i><i></i><i></i><svg class="ic"><use href="#i-doc"/></svg></div><b>Queue</b><span>every story, once</span></div>
+    <div class="qv-lanes">
+      <div class="qv-lane"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.6s;--d:0s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.3s;--d:-.7s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.9s;--d:-1.9s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.5s;--d:-1.2s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.2s;--d:-.3s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.8s;--d:-2.2s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.4s;--d:-1.5s"></i></div></div>
+      <div class="qv-lane x"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.7s;--d:-.9s"></i></div></div>
+    </div>
+    <div class="qv-done"><svg class="ic"><use href="#i-db"/></svg><b>Saved</b><span>answers and sources</span></div>
+  </div>
+  <div class="sol-row">
+    <div class="sl"><svg class="ic"><use href="#i-clock"/></svg><div><b><strong class="x35">~35×</strong> faster</b><span>Time for 100 stories:</span><span class="spl">Before: <u>~4 hours</u> <small>(1 worker)</small></span><span class="spl">Now: <em>~7 minutes</em> <small>(20–25 workers)</small></span></div></div>
+    <div class="sl"><svg class="ic"><use href="#i-dollar"/></svg><div><b>No extra cost</b><span>No accounts to buy. Scale up by adding more workers.</span></div></div>
+    <div class="sl"><svg class="ic"><use href="#i-layers"/></svg><div><b>Questions stay independent</b><span>Each one starts in a fresh chat, so earlier answers can’t shape the next.</span></div></div>
+  </div>
+</section>
+
+<section class="slide sol sol3" data-steps="3" data-title="Solution 3: Keeps going" data-notes="Speaker: Michael. Problem 3: a failed story was skipped and left blank until someone reran it by hand, and a crash lost the whole run. Same picture as before: a queue and workers. Press → three times, one kind of trouble each. (1) Retry: a question fails; it waits 2 minutes and tries again, up to 3 times. A crashed worker restarts on its own. (2) Resume: the whole run stops, say the computer shuts down. Run the same command again and it picks up where it stopped; finished stories stay finished. (3) Replace: ChatGPT limits one worker. The pipeline recognizes this, puts its story back in the queue without counting it as a failure, and a few minutes later a new worker takes its place, so the number of workers stays the same. The old version couldn't tell a usage limit from any other error.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i class="on"></i><span>Save answer</span><i></i><span>Analyze</span>
+    <div class="mp-prob"><b>Problem 3</b>If a story fails, it’s skipped</div></div>
+  <div class="sol-k">Solution 3</div>
+  <h2 class="headline">Retry mechanism.</h2>
+  <div class="qviz small">
+    <div class="qv-queue"><div class="qv-stack"><i></i><i></i><i></i><svg class="ic"><use href="#i-doc"/></svg></div><b>Queue</b></div>
+    <div class="qv-lanes">
+      <div class="qv-lane"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.6s;--d:-.4s"></i></div></div>
+      <div class="qv-lane l-retry"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.4s;--d:-1.1s"></i><span class="qv-flag fx"><svg class="ic"><use href="#i-x"/></svg>retry in 2 min</span></div></div>
+      <div class="qv-lane"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.8s;--d:-1.8s"></i></div></div>
+      <div class="qv-lane l-repl"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.3s;--d:-.2s"></i><span class="qv-flag fl">Limited by ChatGPT</span><span class="qv-flag fn">New worker</span></div></div>
+      <div class="qv-lane"><svg class="ic"><use href="#i-browser"/></svg><div class="qv-line"><i style="--t:2.5s;--d:-1.4s"></i></div></div>
+      <div class="qv-stop"><svg class="ic"><use href="#i-power"/></svg>Stopped. Run the same command again.</div>
+    </div>
+    <div class="qv-done"><svg class="ic"><use href="#i-db"/></svg><b>Saved</b><div class="qv-bar"><i></i></div><span class="qv-bl">done so far</span></div>
+  </div>
+  <div class="sol-row three-steps">
+    <div class="sl rs1"><svg class="ic"><use href="#i-retry"/></svg><div><b>Retry</b><span>If a question fails</span></div></div>
+    <div class="sl rs2"><svg class="ic"><use href="#i-play"/></svg><div><b>Resume</b><span>If the whole run stops</span></div></div>
+    <div class="sl rs3"><svg class="ic"><use href="#i-replace"/></svg><div><b>Replace</b><span>If ChatGPT limits a worker</span></div></div>
+  </div>
+</section>
+
+<section class="slide sol sol4a" data-steps="2" data-title="Solution 4: One command" data-notes="Speaker: Michael. Problem 4 was the separate, manual analysis step: scraping was one script, analysis was another, and someone had to run them by hand, one after the other. The command on screen is the real one: the list of stories, how many workers to run (25 here, as on the previous slide), and --yes, which means use the defaults and don't stop to ask. Press → : that one command now runs everything, from the list of stories to the results, without stopping in between. Compare with slide 8, where the work stopped after saving the answers. Press → for the one-line takeaway: scraping and analysis are now one unified script. If asked: the run ends with one results file and one summary, each run keeps its files in its own folder, and if a list the checks need is missing, it stops with a clear message instead of quietly reporting zero.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i class="on"></i><span>Analyze</span>
+    <div class="mp-prob"><b>Problem 4</b>A separate, manual step</div></div>
+  <div class="sol-k">Solution 4</div>
+  <h2 class="headline">One command, from stories to results.</h2>
+  <div class="onecmd">
+    <div class="oc-cmd"><svg class="ic"><use href="#i-term"/></svg><code>python run.py --input stories.csv --workers 25 --yes</code><i class="oc-cur"></i></div>
+    <div class="oc-flow">
+      <div class="oc-track"><i class="pk"></i></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-doc"/></svg>Stories</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-ask"/></svg>Questions</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-browser"/></svg>Answers</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-check"/></svg>Checks</div><div class="oc-c"></div>
+      <div class="oc-n out"><svg class="ic"><use href="#i-filecheck"/></svg>Results</div>
+    </div>
+  </div>
+  <div class="oc-say">Scraping and analysis used to be <span class="was">separate scripts, run by hand</span>. Now <b>one unified script</b> runs every step, from stories to results.</div>
+</section>
+
+<section class="slide sol sol5a" data-steps="4" data-title="Solution 5: Clear labels" data-notes="Speaker: Michael. Problem 5 was loose rules for what counts. Now every source in every answer gets a clear label. On screen is one made-up answer with its sources. Press → for each label. (1) Our story: a link counts only if it is the story itself, either the same address, or the same article ID on a Gannett site. So the copy on the Springfield News-Leader, a Gannett paper, counts too, and a link to a homepage never does. (2) Partner copy: for sources on a distribution partner's site, like Yahoo, AOL or MSN, we open the page and check that our article's text is actually on it. (3) Competitor or other: every other site is matched against our lists, here a competitor and a city website. Links in 'other' are still kept in the results. (4) Do Not Syndicate: if the story is marked Do Not Syndicate and a partner copy shows up, it's flagged. If asked: a page is a copy when 80% or more of our article's five-word sequences are on it; pages with too little text, like videos, are compared by title. Addresses are compared after cleaning both links: no www, tracking codes or trailing slash. Links ChatGPT cited and pages it only searched are recorded separately. The Gannett, partner and competitor lists are plain files, so they can be updated without changing code. The first version only checked whether a link was part of our address, so a homepage counted, and it judged copies by title without opening the page.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span class="on">Analyze</span>
+    <div class="mp-prob"><b>Problem 5</b>Loose rules for what counts</div></div>
+  <div class="sol-k">Solution 5</div>
+  <h2 class="headline">Clear labels for every answer.</h2>
+  <div class="lb">
+    <div class="lb-ans">
+      <div class="lb-q">When will the new downtown bike lanes in Springfield open?</div>
+      <div class="lb-a"><b><svg class="ic"><use href="#i-ask"/></svg>ChatGPT</b><p>Springfield’s new downtown bike lanes should open by early fall. The city council approved them in a 5-2 vote, and construction starts in June.</p></div>
+    </div>
+    <div class="lb-src">
+      <div class="lb-h">Sources</div>
+      <div class="lb-s t1"><span class="lb-u"><b>usatoday.com</b>/story/news/2026/03/12/bike-lanes/<mark>88123456</mark>/</span><em class="lb-tag our">Our story</em></div>
+      <div class="lb-s t1"><span class="lb-u"><b>news-leader.com</b>/story/news/local/2026/03/12/<mark>88123456</mark>/</span><em class="lb-tag our">Our story</em></div>
+      <div class="lb-s t2"><span class="lb-u"><b>yahoo.com</b>/news/springfield-approves-bike-lanes</span><em class="lb-flag"><svg class="ic"><use href="#i-warn"/></svg>Do Not Syndicate</em><em class="lb-tag par">Partner copy</em></div>
+      <div class="lb-s t3"><span class="lb-u"><b>washingtonpost.com</b>/transportation/2026/03/14/</span><em class="lb-tag com">Competitor</em></div>
+      <div class="lb-s t3"><span class="lb-u"><b>springfieldmo.gov</b>/bike-plan</span><em class="lb-tag oth">Other</em></div>
+      <div class="qc-note">Illustrative example</div>
+    </div>
+  </div>
+  <div class="lb-say">
+    <div class="ls0">Every source ChatGPT gives is labeled the same way.</div>
+    <div class="ls1"><em class="lb-tag our">Our story</em>The same address, or the same article ID on a Gannett site.</div>
+    <div class="ls2"><em class="lb-tag par">Partner copy</em>We open the partner’s page and find our article’s text on it.</div>
+    <div class="ls3"><em class="lb-tag com">Competitor</em><em class="lb-tag oth">Other</em>Every other site is matched against our lists.</div>
+    <div class="ls4"><em class="lb-flag"><svg class="ic"><use href="#i-warn"/></svg>Do Not Syndicate</em>A copy of a restricted story is flagged.</div>
+  </div>
+</section>
+
+<section class="slide sol sol5b" data-steps="3" data-title="Solution 5: Closeness" data-notes="Speaker: Michael. Still problem 5. The last slide labeled where ChatGPT's answer came from; this one scores how close the answer is to our story. Two scores, shown on a made-up example. Press → : Meaning. A language model compares what the two texts say, even when the wording differs. This answer says the same thing as our article, so it scores close. Press → : Copied wording. How much of the answer is word-for-word from our article, counted in five-word sequences. Only one phrase is copied here, so it scores low. Press → : read them together. Close in meaning with little copied wording means ChatGPT retold our story in its own words; high on both would mean it largely copied us. Be honest if asked: meaning is high for almost every answer, because the answer is about the same story; it's most useful next to copied wording, not on its own. If asked: every answer is kept; short answers and refusals are marked and left out of the averages, not deleted, and the summary says how many. The first version's measures, TF-IDF similarity and shared word pairs and triples, are still calculated with the same formulas, so results compare directly with earlier ones. The language model is gte-modernbert-base, reading roughly the first 380 words of each text. Each answer also records whether ChatGPT actually searched the web.">
+  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span class="on">Analyze</span>
+    <div class="mp-prob"><b>Problem 5</b>Loose rules for what counts</div></div>
+  <div class="sol-k">Solution 5</div>
+  <h2 class="headline">More accurate closeness scores.</h2>
+  <div class="cl">
+    <div class="cl-docs">
+      <div class="cl-doc"><div class="cl-k"><svg class="ic"><use href="#i-doc"/></svg>Our article</div><p>The Springfield City Council voted 5-2 on Tuesday to approve protected bike lanes on three downtown streets. Construction begins in June, and the <mark>lanes should open by early fall</mark>, officials said.</p></div>
+      <div class="cl-doc"><div class="cl-k"><svg class="ic"><use href="#i-ask"/></svg>ChatGPT answer</div><p>Springfield’s new downtown bike <mark>lanes should open by early fall</mark>. The council approved them 5-2, and construction starts in June.</p></div>
+    </div>
+    <div class="cl-m m1"><div class="cl-l"><b>Meaning</b><span>Does it say the same thing?</span></div><div class="cl-bar"><i></i></div><div class="cl-v">Close</div></div>
+    <div class="cl-m m2"><div class="cl-l"><b>Copied wording</b><span>How much is word for word?</span></div><div class="cl-bar"><i></i></div><div class="cl-v">Little</div></div>
+    <div class="cl-say">Close in meaning, little copied wording <span>→</span> <b>ChatGPT retold our story in its own words.</b></div>
+    <div class="qc-note">Illustrative example</div>
+  </div>
+</section>
+
+<section class="slide pp-new" data-steps="6" data-title="The pipeline today" data-notes="Speaker: Michael. The same picture as slide 8, now with the new pipeline. Point out the differences: many stories flow at once, the Ask step has many workers behind it, and the flow doesn't stop before the checks; it runs all the way to the results. Press → five times: each fix appears in the same spot where its problem was on slide 8. (1) Reader-style questions. (2) Many workers, guest mode. (3) Retry, resume, replace. (4) The checks start on their own. (5) Clear rules, with the site lists in their own files. Press → once more for the summary: one command turns a list of stories into labeled, scored answers. This is the end of Part 2. If asked about upkeep: the Gannett, partner and competitor lists are kept by hand, so review them before each run; copies are only looked for on partner sites, so a site that copies our stories without being on the list isn't caught until it's added. Click any box for a one-line reminder if questions come up.">
+  <div class="kicker-s">The pipeline</div>
+  <h2 class="headline">The pipeline today.</h2>
+  <div class="pipe">
+    <div class="pk-track flow"><i class="pk" style="--d:0s"></i><i class="pk" style="--d:-1s"></i><i class="pk" style="--d:-2s"></i><i class="pk" style="--d:-3s"></i><i class="pk" style="--d:-4s"></i><i class="pk" style="--d:-5s"></i></div>
+    <div class="prow">
+      <button class="pn" data-tip><svg class="ic"><use href="#i-doc"/></svg><b>Stories</b><span>any list of articles</span><em class="tip">Any list of articles. Each run gets its own folder.</em></button>
+      <div class="pc"></div>
+      <button class="pn n-q" data-tip><svg class="ic"><use href="#i-ask"/></svg><b>Questions</b><span>written by AI</span><em class="tip">One reader-style question per story, written before any asking starts.</em></button>
+      <div class="pc"></div>
+      <button class="pn n-ask stack" data-tip><svg class="ic"><use href="#i-browser"/></svg><b>Ask ChatGPT</b><span>many workers, no login</span><em class="tip">Many workers share one queue. Retry, resume and replace keep it going.</em></button>
+      <div class="pc pc3"></div>
+      <button class="pn n-save" data-tip><svg class="ic"><use href="#i-db"/></svg><b>Save answer</b><span>cited and searched pages</span><em class="tip">The answer, the pages it cited and the pages it searched.</em></button>
+      <div class="pc pc4"></div>
+      <button class="pn n-an" data-tip><svg class="ic"><use href="#i-check"/></svg><b>Check</b><span>runs automatically</span><em class="tip">Original, partner copies, distribution rules, competitors, closeness.</em></button>
+      <div class="pc pc5"></div>
+      <button class="pn pn-out" data-tip><svg class="ic"><use href="#i-filecheck"/></svg><b>Results</b><em class="tip">One results file and one summary per run.</em></button>
+    </div>
+    <div class="parr good a1"></div><div class="pcard good p1"><i>1</i><b>Reader-style questions</b></div>
+    <div class="parr good a2"></div><div class="pcard good p2"><i>2</i><b>Many workers, guest mode</b></div>
+    <div class="parr good a3"></div><div class="pcard good p3"><i>3</i><b>Retry · Resume · Replace</b></div>
+    <div class="parr good a4"></div><div class="pcard good p4"><i>4</i><b>Checks start on their own</b></div>
+    <div class="parr good a5"></div><div class="pcard good p5"><i>5</i><b>Clear rules, lists in files</b></div>
+  </div>
+  <div class="sowhat todo pp-sum"><div class="sw-k">In short</div><div class="sw-v"><b>One command</b> turns a list of stories into labeled, scored answers.</div></div>
 </section>
 
 <section class="slide section-slide" data-title="Part 3: Data and findings" data-notes="Speaker: Charlie. Section slide.">
@@ -215,7 +377,7 @@
   </div>
 </section>
 
-<section class="slide" data-title="Finding 1: Bot block works" data-notes="Speaker: Charlie \(Part 3, about 10 minutes for slides 12 to 23). Good news first. Across almost 4,000 answers, ChatGPT showed about 53,000 sources (52,989). Only 7 were on a USA TODAY Network site, and none was a news story. Search results: 1 of 43,576, a paid contributor post on savannahnow.com. Source labels: 0 of 6,366. Links: 6 of 3,047, which are 4 newspaper home pages, 1 paid contributor post on usatoday.com and 1 ticket page. So the blocking works. Say clearly WHY it is zero: USA TODAY blocks AI bots, ChatGPT respects that, but Yahoo and AOL republish our stories, so ChatGPT reads and credits those. Expect a challenge here; backup answers are in Appendix C. Lydia's home page question: only 4 home page links in all answers, so counting them or not changes nothing. If asked: the scraper flagged 7 stories as found on our own site; 6 are licensed stories whose main page is on the partner's site (The Washington Post, MotorTrend, Pittsburgh Post-Gazette), 1 is the paid post. We don't count statesman.com, which Gannett sold in 2025.">
+<section class="slide" data-title="Finding 1: Bot block works" data-notes="Speaker: Charlie \(Part 3, about 10 minutes for slides 16 to 27). Good news first. Across almost 4,000 answers, ChatGPT showed about 53,000 sources (52,989). Only 7 were on a USA TODAY Network site, and none was a news story. Search results: 1 of 43,576, a paid contributor post on savannahnow.com. Source labels: 0 of 6,366. Links: 6 of 3,047, which are 4 newspaper home pages, 1 paid contributor post on usatoday.com and 1 ticket page. So the blocking works. Say clearly WHY it is zero: USA TODAY blocks AI bots, ChatGPT respects that, but Yahoo and AOL republish our stories, so ChatGPT reads and credits those. Expect a challenge here; backup answers are in Appendix C. Lydia's home page question: only 4 home page links in all answers, so counting them or not changes nothing. If asked: the scraper flagged 7 stories as found on our own site; 6 are licensed stories whose main page is on the partner's site (The Washington Post, MotorTrend, Pittsburgh Post-Gazette), 1 is the paid post. We don't count statesman.com, which Gannett sold in 2025.">
   <div class="kicker-s">Finding 1 of 7</div>
   <h2 class="headline">No answer cited a USA TODAY news page: the AI-bot block works.</h2>
   <div class="stats3 f0">

@@ -1,14 +1,14 @@
 # Script: Limitations and Next steps (Sandy)
 
-Slides 24–25 (about 1.5 minutes) and 28–29 (about 1.5 minutes), read aloud at a normal pace. Text in *[brackets]* is a stage note, not something to say.
+Slides 28–29 (about 1.5 minutes) and 32–33 (about 1.5 minutes), read aloud at a normal pace. Text in *[brackets]* is a stage note, not something to say.
 
 ---
 
-## Slide 24: Part 4 section slide (about 5 sec)
+## Slide 28: Part 4 section slide (about 5 sec)
 
 > Thanks, *[Charlie/Yuxian]*. Now, what held the measurement back, and what would help.
 
-## Slide 25: Limitations (about 1.5 min)
+## Slide 29: Limitations (about 1.5 min)
 
 > Our main limitation was access. We had no API key, so we automated a real browser in ChatGPT's logged-out guest mode. That causes three problems.
 >
@@ -24,11 +24,11 @@ Slides 24–25 (about 1.5 minutes) and 28–29 (about 1.5 minutes), read aloud a
 
 ---
 
-## Slide 28: Part 6 section slide (about 5 sec)
+## Slide 32: Part 6 section slide (about 5 sec)
 
 > *[After Edison's recommendations]* Finally, next steps: where the next round of this work should go.
 
-## Slide 29: Next steps (about 1.5 min)
+## Slide 33: Next steps (about 1.5 min)
 
 > Three extensions to the analysis.
 >
@@ -53,7 +53,7 @@ That's one of our recommendations. Logs show which usatoday.com pages AI bots re
 **"Why not just use the API instead of a browser?"**
 We'd like to: it's faster and returns sources as data. The trade-off is that API answers may not match what a reader sees on chatgpt.com, so run the same stories both ways and compare.
 
-**"Why zero?"** See Appendix C (slide 33).
+**"Why zero?"** See Appendix C (slide 37).
 
 ## Sources for the numbers
 

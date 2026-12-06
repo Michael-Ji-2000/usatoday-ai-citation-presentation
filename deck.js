@@ -106,10 +106,31 @@
   }
 
   /* navigation */
-  function go(i, push = true) {
+  /* steps inside a slide: data-steps="N" on the slide; → shows step 1..N before the next slide.
+     The slide gets data-at="<current step>" and classes s1..sN for the steps shown so far. */
+  const stepsOf = s => +(s.dataset.steps || 0);
+  let step = 0;
+  function setStep(n, s = slides[cur]) {
+    if (s === slides[cur]) step = n;
+    s.dataset.at = n;
+    for (let k = 1; k <= stepsOf(s); k++) s.classList.toggle('s' + k, k <= n);
+  }
+  if (STATIC) slides.forEach(s => setStep(stepsOf(s), s));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); setStep(+b.dataset.go);
+  }));
+  document.querySelectorAll('[data-tip]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = b.classList.contains('tip-open');
+    b.closest('.slide').querySelectorAll('.tip-open').forEach(x => x.classList.remove('tip-open'));
+    b.classList.toggle('tip-open', !open);
+  }));
+
+  function go(i, push = true, atEnd = false) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, j) => { s.classList.toggle('active', j === i); s.classList.toggle('past', j < i); });
     cur = i;
+    setStep(STATIC || atEnd ? stepsOf(slides[i]) : 0);
     enter(slides[i]);
     document.querySelector('#progress span').style.width = (100 * (i + 1) / slides.length) + '%';
     document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
@@ -117,7 +138,8 @@
     if (push) history.replaceState(null, '', '#' + (i + 1));
     buildOverview();
   }
-  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  const next = () => (step < stepsOf(slides[cur]) && !STATIC) ? setStep(step + 1) : go(cur + 1);
+  const prev = () => (step > 0 && !STATIC) ? setStep(step - 1) : go(cur - 1, true, true);
 
   document.addEventListener('keydown', e => {
     const k = e.key;
