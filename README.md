@@ -29,7 +29,7 @@ A PDF export of every slide is in `Who-Gets-the-Credit.pdf`. To make a fresh one
 Each part opens with a numbered section slide, so hand-overs are clear.
 
 1. **Project background (~5 min):** team; agenda; project background and our three questions; executive summary (no numbers; those come in Part 3).
-2. **Methodology (Michael, ~8 min):** where the pipeline started and its five problems; one solution per problem (reader-style questions; many workers in guest mode; retry, resume and replace; one command; clear labels and closeness scores); the pipeline today.
+2. **Methodology (Michael, ~8 min):** where the pipeline started and four areas to improve; one solution per area (reader-style questions; many workers in guest mode; retry, resume and replace; clear labels and closeness scores); one command that runs it all; the pipeline today.
 3. **Data and findings (~10 min):** what we set out to test (five questions mapped to findings); our data; seven findings (why zero; Yahoo and AOL get the credit; copies doubled; Yahoo to AOL; an unknown copy site; our exact words and why that matters; who else gets cited).
 4. **Limitations (~1.5 min):** no API access, so a browser in guest mode: fragile capture, rate limits, not most users. The ask: API keys and accounts.
 5. **Recommendations (~3 min):** five recommendations on one slide, framed as "based on what we have learned so far."

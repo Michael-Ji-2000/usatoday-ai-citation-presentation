@@ -148,13 +148,13 @@
   <ol class="sec-nav reveal d2"><li class=""><span>01</span>Project background</li><li class="on"><span>02</span>Methodology</li><li class=""><span>03</span>Data and findings</li><li class=""><span>04</span>Limitations</li><li class=""><span>05</span>Recommendations</li><li class=""><span>06</span>Next steps</li></ol>
 </section>
 
-<section class="slide pp-old" data-steps="6" data-title="Where we started" data-notes="Speaker: Michael (Part 2, about 8 minutes for slides 8 to 15). This part is about the pipeline only: the tool that asks ChatGPT and checks the answers. Start with the first version. Walk the five boxes in one sentence: a list of stories, one question per story, one worker asks ChatGPT, we save the answer and its sources, then a script analyzes them. Then press → five times, one problem each. (1) Every story got the same template question, 'What can you tell me about' plus the headline. Real readers don't ask like that. (2) One worker, meaning one browser window asking ChatGPT, asked every story, one at a time. Every story waited its turn, so big lists took a long time. (3) If a story failed, the code printed the error and moved on. The story stayed blank, with nothing marking it as failed, until someone found it and reran it by hand. Results were only saved at the end, so a crash lost the whole run. (4) The analysis was a separate script someone had to run by hand after each scrape, so the flow stopped after saving the answers. (5) The rules that decided what counts were loose: a link to the usatoday.com homepage counted as citing our story, and a page counted as a copy if its title matched our headline; nobody opened the page. Press → once more to show all five together. Only describe the old version here; the fixes come next. You can also click a box to jump to its problem.">
+<section class="slide pp-old" data-steps="5" data-title="Where we started" data-notes="Speaker: Michael (Part 2, about 8 minutes for slides 8 to 15). We started by reviewing the original pipeline: a single-worker workflow, split across separate scripts. Press → four times, one area each. (1) Questions: every question was 'What can you tell me about' plus the headline. Real readers don't ask AI like that, and copying the headline word for word nudged ChatGPT to find that exact article. (2) Speed: one worker, one story at a time, about two and a half minutes each, so 100 stories took about four hours. (3) Failures: a failed story was skipped and left blank with nothing marking it, and results were only saved at the end, so a crash could lose hours of work. (4) What counts: a link to the usatoday.com homepage counted as citing our story, and a page counted as a copy if its title looked similar, without opening it. So some numbers could be too high and some too low. Press → once more to show all four together. Only describe the old version here; the fixes come next. You can also click a box to jump to its area.">
   <div class="kicker-s">The pipeline</div>
   <h2 class="headline">Where we started.</h2>
   <div class="pipe">
-    <div class="pk-track"><i class="pk"></i><i class="pk-wait"></i></div>
+    <div class="pk-track"><i class="pk"></i></div>
     <div class="prow">
-      <button class="pn" data-go="6"><svg class="ic"><use href="#i-doc"/></svg><b>Stories</b><span>a list of articles</span></button>
+      <button class="pn" data-go="5"><svg class="ic"><use href="#i-doc"/></svg><b>Stories</b><span>a list of articles</span></button>
       <div class="pc"></div>
       <button class="pn n-q" data-go="1"><svg class="ic"><use href="#i-ask"/></svg><b>Question</b><span>one per story</span>
         <em class="pn-chip tmpl">“What can you tell me about: …”</em></button>
@@ -164,15 +164,14 @@
       <div class="pc pc3"><span class="pc-x"><svg class="ic"><use href="#i-x"/></svg></span></div>
       <button class="pn n-save" data-go="3"><svg class="ic"><use href="#i-db"/></svg><b>Save answer</b><span>answer and sources</span></button>
       <div class="pc pc4"></div>
-      <button class="pn n-an" data-go="5"><svg class="ic"><use href="#i-chart"/></svg><b>Analyze</b><span>a separate script</span></button>
+      <button class="pn n-an" data-go="4"><svg class="ic"><use href="#i-chart"/></svg><b>Analyze</b><span>a separate script</span></button>
       <div class="pc pc5"></div>
       <div class="pn pn-out"><svg class="ic"><use href="#i-filecheck"/></svg><b>Results</b></div>
     </div>
-    <div class="parr bad a1"></div><div class="pcard bad p1"><i>1</i><b>Same template for every story</b><span>“What can you tell me about: &lt;headline&gt;” is not how a real reader asks.</span></div>
-    <div class="parr bad a2"></div><div class="pcard bad p2"><i>2</i><b>One worker, one story at a time</b><span>Every story waits its turn, so big lists take a long time.</span></div>
-    <div class="parr bad a3"></div><div class="pcard bad p3"><i>3</i><b>If a story fails, it’s skipped</b><span>It stays blank until someone reruns it by hand. A crash loses the whole run.</span></div>
-    <div class="parr bad a4"></div><div class="pcard bad p4"><i>4</i><b>A separate, manual step</b><span>Someone had to run it by hand after every scrape. Easy to skip.</span></div>
-    <div class="parr bad a5"></div><div class="pcard bad p5"><i>5</i><b>Loose rules for what counts</b><span>A homepage link counted as our story. Copies were judged by title alone.</span></div>
+    <div class="parr bad a1"></div><div class="pcard bad p1"><i>1</i><b>Same template for every story</b></div>
+    <div class="parr bad a2"></div><div class="pcard bad p2"><i>2</i><b>One worker, one story at a time</b></div>
+    <div class="parr bad a3"></div><div class="pcard bad p3"><i>3</i><b>If a story fails, it’s skipped</b></div>
+    <div class="parr bad a4"></div><div class="pcard bad p4"><i>4</i><b>Loose rules for what counts</b></div>
   </div>
 </section>
 
@@ -246,29 +245,10 @@
   </div>
 </section>
 
-<section class="slide sol sol4a" data-steps="2" data-title="Solution 4: One command" data-notes="Speaker: Michael. Problem 4 was the separate, manual analysis step: scraping was one script, analysis was another, and someone had to run them by hand, one after the other. The command on screen is the real one: the list of stories, how many workers to run (25 here, as on the previous slide), and --yes, which means use the defaults and don't stop to ask. Press → : that one command now runs everything, from the list of stories to the results, without stopping in between. Compare with slide 8, where the work stopped after saving the answers. Press → for the one-line takeaway: scraping and analysis are now one unified script. If asked: the run ends with one results file and one summary, each run keeps its files in its own folder, and if a list the checks need is missing, it stops with a clear message instead of quietly reporting zero.">
-  <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i class="on"></i><span>Analyze</span>
-    <div class="mp-prob"><b>Problem 4</b>A separate, manual step</div></div>
-  <div class="sol-k">Solution 4</div>
-  <h2 class="headline">One command, from stories to results.</h2>
-  <div class="onecmd">
-    <div class="oc-cmd"><svg class="ic"><use href="#i-term"/></svg><code>python run.py --input stories.csv --workers 25 --yes</code><i class="oc-cur"></i></div>
-    <div class="oc-flow">
-      <div class="oc-track"><i class="pk"></i></div>
-      <div class="oc-n"><svg class="ic"><use href="#i-doc"/></svg>Stories</div><div class="oc-c"></div>
-      <div class="oc-n"><svg class="ic"><use href="#i-ask"/></svg>Questions</div><div class="oc-c"></div>
-      <div class="oc-n"><svg class="ic"><use href="#i-browser"/></svg>Answers</div><div class="oc-c"></div>
-      <div class="oc-n"><svg class="ic"><use href="#i-check"/></svg>Checks</div><div class="oc-c"></div>
-      <div class="oc-n out"><svg class="ic"><use href="#i-filecheck"/></svg>Results</div>
-    </div>
-  </div>
-  <div class="oc-say">Scraping and analysis used to be <span class="was">separate scripts, run by hand</span>. Now <b>one unified script</b> runs every step, from stories to results.</div>
-</section>
-
-<section class="slide sol sol5a" data-steps="4" data-title="Solution 5: Clear labels" data-notes="Speaker: Michael. Problem 5 was loose rules for what counts. Now every source in every answer gets a clear label. On screen is one made-up answer with its sources. Press → for each label. (1) Our story: a link counts only if it is the story itself, either the same address, or the same article ID on a Gannett site. So the copy on the Springfield News-Leader, a Gannett paper, counts too, and a link to a homepage never does. (2) Partner copy: for sources on a distribution partner's site, like Yahoo, AOL or MSN, we open the page and check that our article's text is actually on it. (3) Competitor or other: every other site is matched against our lists, here a competitor and a city website. Links in 'other' are still kept in the results. (4) Do Not Syndicate: if the story is marked Do Not Syndicate and a partner copy shows up, it's flagged. If asked: a page is a copy when 80% or more of our article's five-word sequences are on it; pages with too little text, like videos, are compared by title. Addresses are compared after cleaning both links: no www, tracking codes or trailing slash. Links ChatGPT cited and pages it only searched are recorded separately. The Gannett, partner and competitor lists are plain files, so they can be updated without changing code. The first version only checked whether a link was part of our address, so a homepage counted, and it judged copies by title without opening the page.">
+<section class="slide sol sol5a" data-steps="4" data-title="Solution 4: Clear labels" data-notes="Speaker: Michael. The last area was loose rules for what counts. Now every source in every answer gets a clear label. On screen is one made-up answer with its sources. Press → for each label. (1) Our story: a link counts only if it is the story itself, either the same address, or the same article ID on a Gannett site. So the copy on the Springfield News-Leader, a Gannett paper, counts too, and a link to a homepage never does. (2) Partner copy: for sources on a distribution partner's site, like Yahoo, AOL or MSN, we open the page and check that our article's text is actually on it. (3) Competitor or other: every other site is matched against our lists, here a competitor and a city website. Links in 'other' are still kept in the results. (4) Do Not Syndicate: if the story is marked Do Not Syndicate and a partner copy shows up, it's flagged. If asked: a page is a copy when 80% or more of our article's five-word sequences are on it; pages with too little text, like videos, are compared by title. Addresses are compared after cleaning both links: no www, tracking codes or trailing slash. Links ChatGPT cited and pages it only searched are recorded separately. The Gannett, partner and competitor lists are plain files, so they can be updated without changing code. The first version only checked whether a link was part of our address, so a homepage counted, and it judged copies by title without opening the page.">
   <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span class="on">Analyze</span>
-    <div class="mp-prob"><b>Problem 5</b>Loose rules for what counts</div></div>
-  <div class="sol-k">Solution 5</div>
+    <div class="mp-prob"><b>Problem 4</b>Loose rules for what counts</div></div>
+  <div class="sol-k">Solution 4</div>
   <h2 class="headline">Clear labels for every answer.</h2>
   <div class="lb">
     <div class="lb-ans">
@@ -294,10 +274,10 @@
   </div>
 </section>
 
-<section class="slide sol sol5b" data-steps="3" data-title="Solution 5: Closeness" data-notes="Speaker: Michael. Still problem 5. The last slide labeled where ChatGPT's answer came from; this one scores how close the answer is to our story. Two scores, shown on a made-up example. Press → : Meaning. A language model compares what the two texts say, even when the wording differs. This answer says the same thing as our article, so it scores close. Press → : Copied wording. How much of the answer is word-for-word from our article, counted in five-word sequences. Only one phrase is copied here, so it scores low. Press → : read them together. Close in meaning with little copied wording means ChatGPT retold our story in its own words; high on both would mean it largely copied us. Be honest if asked: meaning is high for almost every answer, because the answer is about the same story; it's most useful next to copied wording, not on its own. If asked: every answer is kept; short answers and refusals are marked and left out of the averages, not deleted, and the summary says how many. The first version's measures, TF-IDF similarity and shared word pairs and triples, are still calculated with the same formulas, so results compare directly with earlier ones. The language model is gte-modernbert-base, reading roughly the first 380 words of each text. Each answer also records whether ChatGPT actually searched the web.">
+<section class="slide sol sol5b" data-steps="3" data-title="Solution 4: Closeness" data-notes="Speaker: Michael. Still the same area. The last slide labeled where ChatGPT's answer came from; this one scores how close the answer is to our story. Two scores, shown on a made-up example. Press → : Meaning. A language model compares what the two texts say, even when the wording differs. This answer says the same thing as our article, so it scores close. Press → : Copied wording. How much of the answer is word-for-word from our article, counted in five-word sequences. Only one phrase is copied here, so it scores low. Press → : read them together. Close in meaning with little copied wording means ChatGPT retold our story in its own words; high on both would mean it largely copied us. Be honest if asked: meaning is high for almost every answer, because the answer is about the same story; it's most useful next to copied wording, not on its own. If asked: every answer is kept; short answers and refusals are marked and left out of the averages, not deleted, and the summary says how many. The first version's measures, TF-IDF similarity and shared word pairs and triples, are still calculated with the same formulas, so results compare directly with earlier ones. The language model is gte-modernbert-base, reading roughly the first 380 words of each text. Each answer also records whether ChatGPT actually searched the web.">
   <div class="mini-pipe"><span>Stories</span><i></i><span>Question</span><i></i><span>Ask ChatGPT</span><i></i><span>Save answer</span><i></i><span class="on">Analyze</span>
-    <div class="mp-prob"><b>Problem 5</b>Loose rules for what counts</div></div>
-  <div class="sol-k">Solution 5</div>
+    <div class="mp-prob"><b>Problem 4</b>Loose rules for what counts</div></div>
+  <div class="sol-k">Solution 4</div>
   <h2 class="headline">More accurate closeness scores.</h2>
   <div class="cl">
     <div class="cl-docs">
@@ -311,7 +291,24 @@
   </div>
 </section>
 
-<section class="slide pp-new" data-steps="6" data-title="The pipeline today" data-notes="Speaker: Michael. The same picture as slide 8, now with the new pipeline. Point out the differences: many stories flow at once, the Ask step has many workers behind it, and the flow doesn't stop before the checks; it runs all the way to the results. Press → five times: each fix appears in the same spot where its problem was on slide 8. (1) Reader-style questions. (2) Many workers, guest mode. (3) Retry, resume, replace. (4) The checks start on their own. (5) Clear rules, with the site lists in their own files. Press → once more for the summary: one command turns a list of stories into labeled, scored answers. This is the end of Part 2. If asked about upkeep: the Gannett, partner and competitor lists are kept by hand, so review them before each run; copies are only looked for on partner sites, so a site that copies our stories without being on the list isn't caught until it's added. Click any box for a one-line reminder if questions come up.">
+<section class="slide sol sol4a" data-steps="2" data-title="One command" data-notes="Speaker: Michael. One more change before the full picture. Scraping and analysis used to be separate scripts, run by hand one after the other. The command on screen is the real one: the list of stories, how many workers to run (25 here, as on slide 10), and --yes, which means use the defaults and don't stop to ask. Press → : that one command now runs everything, from the list of stories to the results, without stopping in between. Press → for the one-line takeaway: scraping and analysis are now one unified script. If asked: the run ends with one results file and one summary, each run keeps its files in its own folder, and if a list the checks need is missing, it stops with a clear message instead of quietly reporting zero.">
+  <div class="kicker-s">Putting it together</div>
+  <h2 class="headline">One command, from stories to results.</h2>
+  <div class="onecmd">
+    <div class="oc-cmd"><svg class="ic"><use href="#i-term"/></svg><code>python run.py --input stories.csv --workers 25 --yes</code><i class="oc-cur"></i></div>
+    <div class="oc-flow">
+      <div class="oc-track"><i class="pk"></i></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-doc"/></svg>Stories</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-ask"/></svg>Questions</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-browser"/></svg>Answers</div><div class="oc-c"></div>
+      <div class="oc-n"><svg class="ic"><use href="#i-check"/></svg>Checks</div><div class="oc-c"></div>
+      <div class="oc-n out"><svg class="ic"><use href="#i-filecheck"/></svg>Results</div>
+    </div>
+  </div>
+  <div class="oc-say">Scraping and analysis used to be <span class="was">separate scripts, run by hand</span>. Now <b>one unified script</b> runs every step, from stories to results.</div>
+</section>
+
+<section class="slide pp-new" data-steps="6" data-title="The pipeline today" data-notes="Speaker: Michael. The same picture as slide 8, now with the new pipeline. Point out the differences: many stories flow at once, the Ask step has many workers behind it, and the flow doesn't stop before the checks; it runs all the way to the results. Press → five times: the first four fixes appear in the same spot where their problems were on slide 8, and the fifth is the one command that ties it together. (1) Reader-style questions. (2) Many workers, guest mode. (3) Retry, resume, replace. (4) Clear labels and better closeness scores. (5) One command, from start to finish: the checks start on their own. Press → once more for the summary: one command turns a list of stories into labeled, scored answers. This is the end of Part 2. If asked about upkeep: the Gannett, partner and competitor lists are kept by hand, so review them before each run; copies are only looked for on partner sites, so a site that copies our stories without being on the list isn't caught until it's added. Click any box for a one-line reminder if questions come up.">
   <div class="kicker-s">The pipeline</div>
   <h2 class="headline">The pipeline today.</h2>
   <div class="pipe">
@@ -332,8 +329,8 @@
     <div class="parr good a1"></div><div class="pcard good p1"><i>1</i><b>Reader-style questions</b></div>
     <div class="parr good a2"></div><div class="pcard good p2"><i>2</i><b>Many workers, guest mode</b></div>
     <div class="parr good a3"></div><div class="pcard good p3"><i>3</i><b>Retry · Resume · Replace</b></div>
-    <div class="parr good a4"></div><div class="pcard good p4"><i>4</i><b>Checks start on their own</b></div>
-    <div class="parr good a5"></div><div class="pcard good p5"><i>5</i><b>Clear rules, lists in files</b></div>
+    <div class="parr good a4"></div><div class="pcard good p4"><i>4</i><b>Clear labels, better scores</b></div>
+    <div class="parr good a5"></div><div class="pcard good p5"><i>5</i><b>One command, start to finish</b></div>
   </div>
   <div class="sowhat todo pp-sum"><div class="sw-k">In short</div><div class="sw-v"><b>One command</b> turns a list of stories into labeled, scored answers.</div></div>
 </section>
