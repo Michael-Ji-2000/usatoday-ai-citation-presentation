@@ -189,8 +189,8 @@
       <div class="qc-note">Illustrative example</div>
     </div>
     <div class="sol-list">
-      <div class="sl"><svg class="ic"><use href="#i-user"/></svg><div><b>Reads like a reader</b><span>Sees only the headline, tags and month. Asks for a detail, a reason or what happens next. Under 20 words.</span></div></div>
-      <div class="sl"><svg class="ic"><use href="#i-target"/></svg><div><b>Stands on its own</b><span>Names the people, teams, places or things it is about.</span></div></div>
+      <div class="sl"><svg class="ic"><use href="#i-user"/></svg><div><b>Reads like a reader</b><ul class="sl-pts"><li>Sees only headline, tags and month</li><li>Asks for a detail, reason or what’s next</li><li>Under 20 words</li></ul></div></div>
+      <div class="sl"><svg class="ic"><use href="#i-target"/></svg><div><b>Stands on its own</b><ul class="sl-pts"><li>Names the people, places or things</li><li>Makes sense without the story</li></ul></div></div>
     </div>
   </div>
 </section>
@@ -789,6 +789,40 @@ Do not mention yourself.</pre>
       <div><h4>Models</h4><p>Free Groq models, used in order as each hits its daily limit</p></div>
       <div><h4>Limit</h4><p>About 1,200–1,500 questions a day</p></div>
       <div><h4>Source</h4><p><code>ingest/question_prompt.txt</code> in the pipeline repo</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide appendix" data-title="Appendix: Question models and API" data-notes="Appendix. If asked which AI writes the questions. We call Groq's free API, which uses the same format as OpenAI's. Three open models take turns: when one reaches its free daily limit, the next takes over, so the mix depends on the day. Every one of the 3,992 questions was written this way, and the model name is saved next to each question. Settings and checks are in ingest/Prompt_Generator.py.">
+  <div class="kicker-s">Appendix B · Question generation: models and API</div>
+  <div class="qg">
+    <div class="qg-c">
+      <h4>API</h4>
+      <div class="qg-big">Groq</div>
+      <ul class="qg-l">
+        <li>Free tier, no cost</li>
+        <li>Same format as the OpenAI API<br><code>api.groq.com/openai/v1</code></li>
+        <li>30 calls a minute, so one call every 2.1 s</li>
+      </ul>
+    </div>
+    <div class="qg-c">
+      <h4>Models, used in order</h4>
+      <div class="qg-bars">
+        <div class="qg-r"><span class="qg-n"><i>1</i>openai/gpt-oss-20b</span><span class="qg-b"><span style="width:82%"></span></span><span class="qg-v">1,294</span></div>
+        <div class="qg-r"><span class="qg-n"><i>2</i>openai/gpt-oss-120b</span><span class="qg-b"><span style="width:71%"></span></span><span class="qg-v">1,121</span></div>
+        <div class="qg-r"><span class="qg-n"><i>3</i>qwen/qwen3.8-27b</span><span class="qg-b"><span style="width:100%"></span></span><span class="qg-v">1,577</span></div>
+      </div>
+      <p class="qg-note">Questions written for our 3,992 stories. When a model reaches its daily limit, the next one takes over.</p>
+    </div>
+    <div class="qg-c">
+      <h4>Settings and checks</h4>
+      <ul class="qg-l">
+        <li>Temperature 0.7</li>
+        <li>Reasoning set to low (gpt-oss) or off (Qwen)</li>
+        <li>No “?” at the end: asked once more</li>
+        <li>API error: falls back to the old template (never needed)</li>
+        <li>Model name saved with each question</li>
+      </ul>
     </div>
   </div>
 </section>

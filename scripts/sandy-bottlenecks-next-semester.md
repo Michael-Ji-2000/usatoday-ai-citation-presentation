@@ -53,7 +53,7 @@ That's one of our recommendations. Logs show which usatoday.com pages AI bots re
 **"Why not just use the API instead of a browser?"**
 We'd like to: it's faster and returns sources as data. The trade-off is that API answers may not match what a reader sees on chatgpt.com, so run the same stories both ways and compare.
 
-**"Why zero?"** See Appendix C (slide 37).
+**"Why zero?"** See Appendix C (slide 38).
 
 ## Sources for the numbers
 

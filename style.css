@@ -1168,3 +1168,24 @@ button.pn.pn-out{cursor:pointer}
 .pp-old .a1{left:346px;top:238px;height:70px} .pp-old .a2{left:600px;top:238px;height:70px} .pp-old .a3{left:854px;top:238px;height:70px} .pp-old .a4{left:1108px;top:238px;height:70px}
 .pp-old .pcard{min-height:122px}
 .pp-old .pipe{margin-top:50px}
+.sl-pts{list-style:none;display:grid;gap:8px}
+.sl-pts li{position:relative;padding-left:22px;font-size:24px;line-height:1.35;color:var(--ink2)}
+.sl-pts li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+/* Appendix B: question models and API */
+.qg{display:grid;grid-template-columns:1fr 1.45fr 1.1fr;gap:28px;margin-top:22px}
+.qg-c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px}
+.qg-c h4{font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+.qg-big{font-family:var(--serif);font-size:54px;line-height:1;color:var(--ink);margin-bottom:22px}
+.qg-l{list-style:none;display:grid;gap:14px}
+.qg-l li{position:relative;padding-left:22px;font-size:22px;line-height:1.4;color:var(--ink2)}
+.qg-l li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.qg-l code{display:inline-block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:17px;background:#E6F5FF;color:var(--blue2);border-radius:6px;padding:3px 8px}
+.qg-bars{display:grid;gap:26px;margin-top:6px}
+.qg-r{display:grid;grid-template-columns:1fr 76px;grid-template-rows:auto 18px;column-gap:14px;row-gap:8px;align-items:center}
+.qg-n{grid-column:1 / 3;font-family:ui-monospace,Menlo,monospace;font-size:20px;color:var(--ink)}
+.qg-n i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--sans);font-size:15px;font-weight:700;margin-right:12px}
+.qg-b{height:18px;background:#EEF2F6;border-radius:9px;overflow:hidden}
+.qg-b span{display:block;height:100%;background:var(--blue);border-radius:9px}
+.qg-v{font-size:22px;font-weight:700;color:var(--ink);text-align:right}
+.qg-note{margin-top:28px;font-size:19px;line-height:1.45;color:var(--ink3)}

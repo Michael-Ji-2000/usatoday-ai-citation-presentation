@@ -24,7 +24,7 @@ Link to a slide directly with `#<number>`, e.g. `index.html#8`. Add `?static` to
 
 A PDF export of every slide is in `Who-Gets-the-Credit.pdf`. To make a fresh one, open `index.html?static` in Chrome and print to PDF (landscape, no margins, background graphics on).
 
-## Storyline (34 slides + 4 appendix, about 32 minutes)
+## Storyline (34 slides + 5 appendix, about 32 minutes)
 
 Each part opens with a numbered section slide, so hand-overs are clear.
 
