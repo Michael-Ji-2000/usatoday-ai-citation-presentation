@@ -24,16 +24,24 @@ Link to a slide directly with `#<number>`, e.g. `index.html#8`. Add `?static` to
 
 A PDF export of every slide is in `Who-Gets-the-Credit.pdf`. To make a fresh one, open `index.html?static` in Chrome and print to PDF (landscape, no margins, background graphics on).
 
-## Storyline (32 slides + 2 appendix, about 30 minutes)
+## Storyline (30 slides + 4 appendix, about 30 minutes)
 
-1. **The reader (Jun, ~5 min):** meet Linda; more readers stop at the AI answer; our question; the answer in 30 seconds.
-2. **How we tested (Michael, ~6 min):** the 5-step "mystery shopper" pipeline; what counts as "used"; what "our exact words" means and why; the concern about common phrases and how we handle it.
-3. **What we found (Charlie and Yuxian, ~10 min):** seven findings (the lock works; Yahoo and AOL get the credit; copies doubled; Yahoo to AOL by month; an unknown copy site; our exact words; who else gets cited), each with "what it means" and "what to do"; out of every 100 answers; what this costs USA TODAY.
-4. **Bottlenecks (Sandy, ~2 min):** the business bottleneck, then the measurement limits and their fixes.
-5. **Recommendations (~4 min):** impact/effort overview, three recommendations per slide, shown as short Why / Do cards, a 6-month plan.
-6. **If we had another semester (Sandy, ~3 min):** two directions (stronger measurement; readers and strategy) and a starter kit for the next team.
-7. **Close (Edison, ~1 min):** back to Linda; thank you.
+Each part opens with a numbered section slide, so hand-overs are clear.
+
+1. **Project background (~5 min):** team; agenda; project background and our three questions; executive summary (no numbers; those come in Part 3).
+2. **Methodology (~6 min):** the pipeline and how answers are scored. Being updated on a separate branch.
+3. **Data and findings (~10 min):** what we set out to test (five questions mapped to findings); our data; seven findings (why zero; Yahoo and AOL get the credit; copies doubled; Yahoo to AOL; an unknown copy site; our exact words and why that matters; who else gets cited).
+4. **Limitations (~1.5 min):** no API access, so a browser in guest mode: fragile capture, rate limits, not most users. The ask: API keys and accounts.
+5. **Recommendations (~3 min):** five recommendations on one slide, framed as "based on what we have learned so far."
+6. **Next steps (~1.5 min):** main-source attribution, Google AI Overviews, a daily pipeline with trend reports.
+7. **Thank you and questions.** Appendix: method, question-generation prompt, backup answers to "why zero?", sources.
+
+## Scripts
+
+Full speaking scripts, with Q&A prep, are in [`scripts/`](scripts/):
+
+- [Limitations and Next steps (Sandy)](scripts/sandy-bottlenecks-next-semester.md): slides 24–25 and 28–29
 
 ## Data and sources
 
-All findings come from the team's analysis of 3,988 ChatGPT guest-mode answers collected Nov 23–24, 2026. External context and estimates are cited on the slides and in Appendix B. The cost slide is an estimate for discussion. Slides use short phrases; fuller explanations are in the speaker notes (press N).
+All findings come from the team's analysis of 3,988 ChatGPT guest-mode answers collected Nov 23–24, 2026. External context is cited on the slides and in Appendix D. Slides use short phrases; fuller explanations are in the speaker notes (press N).
